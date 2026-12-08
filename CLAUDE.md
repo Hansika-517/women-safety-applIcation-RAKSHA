@@ -12,11 +12,11 @@ The synopsis describes an Android app. This build is an installable, mobile-firs
 - Next.js App Router, React, TypeScript strict, Tailwind CSS v4 with RAKSHA tokens, React Aria Components, next-intl (en, kn, hi), Zod.
 - Supabase: Postgres with PostGIS, Auth (email OTP/link and Google), Realtime, Storage, RLS on every table, pg_cron + pg_net that call the `dispatch` Edge Function.
 - MapLibre GL with OpenFreeMap tiles (no key) and a MapTiler fallback (Needs key).
-- Serwist service worker. Vitest, Playwright, @axe-core/playwright.
+- Hand-written service worker (`public/sw.js`, see D19). Vitest, Playwright, @axe-core/playwright.
 - Hosting: Vercel (Hobby) for the app; all scheduling runs on Supabase, because Vercel Hobby cron runs only once a day.
 
-## Commands (filled in at Stage 1)
-`npm run dev` · `npm test` · `npm run e2e -- --trace off` · `npm run lint` · `npm run typecheck` · `npx supabase start` · `npx supabase db reset` · `npm run seed`
+## Commands
+`npm run dev` · `npm test` · `npm run e2e -- --trace off` · `npm run lint` · `npm run typecheck` · `npx supabase start` · `npx supabase db reset` · `npm run seed` · `npm run test:db` · `npm run icons` · `node scripts/vapid.mjs`
 
 ## Conventions
 - Vertical slices: migration, RLS policy, server function or route, UI, then tests. One feature per commit.

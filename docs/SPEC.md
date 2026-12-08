@@ -1,13 +1,13 @@
 # RAKSHA: Product Specification
 
-Status: **Stage 0 draft for approval** (2026-12-07).
+Status: **Built** (2026-12-08). Section 2 shows the status actually shipped; PROGRESS.md has test evidence.
 RAKSHA is an installable, mobile-first **Progressive Web App**. Our synopsis describes an Android app. This build is a PWA, and /about and /how-it-works say so. A native Android companion is a later, optional project (reasons in ARCHITECTURE §13).
 RAKSHA supplements emergency services and never replaces them. The pilot is for adults (18+, self-declared at onboarding).
 
 ## 1. Brief conflicts and how we resolve them (please confirm)
 | # | Conflict | Proposed resolution |
 |---|---|---|
-| C1 | `docs/synopsis.pdf` was not provided, so we cannot check this brief against it. | Add it to `docs/`. We will list any conflicts before Stage 1. |
+| C1 | The project synopsis (Word document, kept out of the repo because it contains students' personal details) describes (a) an **Android app**, (b) an **automatic SMS fallback**, and (c) in its literature review, apps that **dispatch police**. | (a) Built as an installable PWA, disclosed on /about and /how-it-works. (b) Automatic SMS needs DLT registration in India, so it is *Not built*; instead she can open her own SMS app with a prefilled message (`sms:`), which is never marked sent. (c) No police or authority integration exists; every alert screen says so. |
 | C2 | F7 tiers (Suggested/Verified/Partner) vs M3 labels (Verified / Public map listing / Community suggestion). M3 wins. | Four tiers: **Partner** (verified + signed commitment), **Verified** (moderator-checked, method + date, 6-month expiry), **Public map listing (not checked by RAKSHA)** for OSM data, **Community suggestion (unverified)**. Only Partner and Verified appear under "Safe places". |
 | C3 | F5 "escalate to the next contact" vs M2 "all selected contacts are notified". | Each contact gets a tier. **Immediate** (default for all) is alerted at once. **Escalation-only** is alerted if nobody acknowledges in time. Escalation also re-notifies everyone else and prompts her to call 112. |
 | C4 | F8 voice intents vs M4 intents. M4 wins. | M4 list: start SOS, call 112, call a named contact, share my location, stop sharing, I am safe, find help. |
@@ -21,7 +21,7 @@ RAKSHA supplements emergency services and never replaces them. The pilot is for 
 | C12 | Email sign-in with Supabase's built-in mailer **only delivers to project team members** and is limited to a few emails an hour. | For testers: Google sign-in + adding testers to the Supabase team. For real users: custom SMTP (Needs key, e.g. Brevo free tier). |
 
 ## 2. Capability status table (also rendered at /how-it-works)
-Class: WEB / NATIVE / EXTERNAL / DEMO. Status: **Live**, **Needs key**, **Demo**. Status is "target" until the feature passes its acceptance criteria. PROGRESS.md tracks the actual status.
+Class: WEB / NATIVE / EXTERNAL / DEMO. Status: **Live**, **Needs key**, **Demo**. As built on 2026-12-08, the "Target status" column is the shipped status. The same table is rendered from `src/lib/capabilities.ts` at /how-it-works.
 
 | Capability | Class | Target status | Limits shown to users |
 |---|---|---|---|
