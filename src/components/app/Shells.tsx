@@ -106,9 +106,9 @@ function PersistentSos() {
   const path = usePathname();
   if (path === "/home" || path.startsWith("/sos/") || state.s !== "idle") return null;
   return (
-    <button type="button" onClick={() => trigger("button")} aria-label={t("buttonTapAria")}
+    <button type="button" onClick={() => trigger("button")}
       className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-alert font-display text-lg font-bold text-on-alert shadow-lg lg:bottom-6">
-      SOS
+      SOS<span className="sr-only"> {t("buttonTapAria")}</span>
     </button>
   );
 }

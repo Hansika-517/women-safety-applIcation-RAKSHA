@@ -33,7 +33,11 @@
     "journey": "Journey",
     "places": "Places",
     "contacts": "Contacts",
-    "more": "More"
+    "more": "More",
+    "howItWorks": "How it works",
+    "emergency": "Emergency numbers",
+    "learn": "Learn",
+    "about": "About"
   },
   "footer": {
     "disclaimer": "RAKSHA alerts the people you choose. It does not contact the police or any emergency service. In an emergency, call 112.",
@@ -461,8 +465,8 @@
     }
   },
   "sos": {
-    "buttonTapAria": "SOS: tap to start an alert to your trusted contacts",
-    "buttonHoldAria": "SOS: press and hold for 2 seconds to start an alert",
+    "buttonTapAria": "(starts an alert to your trusted contacts)",
+    "buttonHoldAria": "(press and hold for 2 seconds to start an alert)",
     "tapHint": "Tap to alert",
     "holdHint": "Hold to alert",
     "call112": "Call 112",
@@ -662,7 +666,13 @@
     "removeBody": "They will stop receiving alerts and lose access to any shared location immediately.",
     "howTitle": "How contacts receive alerts",
     "howBody": "Through browser notifications or Telegram, chosen by them when they accept. RAKSHA shows “delivered” only when their device confirms it.",
-    "backToOnboarding": "Continue setup"
+    "backToOnboarding": "Continue setup",
+    "status": {
+      "verified": "Accepted",
+      "pending": "Invited",
+      "declined": "Declined",
+      "removed": "Removed"
+    }
   },
   "invite": {
     "title": "Invitation",
@@ -1486,5 +1496,12 @@
   },
   "map": {
     "failed": "The map could not load. Use the list or the directions link instead."
+  },
+  "status": {
+    "live": "Live",
+    "needs_key": "Needs key",
+    "demo": "Demo",
+    "native": "Needs native app",
+    "not_built": "Not built"
   }
 }

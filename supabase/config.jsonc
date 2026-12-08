@@ -282,7 +282,12 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
+      // RAKSHA signs in with a 6-digit code, so the emails must contain {{ .Token }} (the default sends only a link).
+      // Use the same text in the hosted project: Authentication -> Email Templates (Magic Link and Confirm signup).
+      "template": {
+        "magic_link": { "subject": "Your RAKSHA sign-in code", "content_path": "./supabase/templates/magic_link.html" },
+        "confirmation": { "subject": "Your RAKSHA sign-in code", "content_path": "./supabase/templates/confirmation.html" }
+      },
       // "template": {
       //   "invite": {
       //     "subject": "You have been invited",

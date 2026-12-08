@@ -20,7 +20,7 @@ export default function HowItWorks() {
       </section>
       <section className="mt-6" aria-labelledby="caps">
         <h2 id="caps" className="font-display text-xl font-semibold">{t("tableTitle")}</h2>
-        <div className="mt-2 overflow-x-auto">
+        <div className="mt-2 overflow-x-auto" role="region" aria-labelledby="caps" tabIndex={0}>
           <table className="w-full min-w-[36rem] border-collapse text-left text-[0.95rem]">
             <thead><tr className="border-b-2 border-ink"><th scope="col" className="py-2 pr-3">{t("col.capability")}</th><th scope="col" className="py-2 pr-3">{t("col.status")}</th><th scope="col" className="py-2 pr-3">{t("col.class")}</th><th scope="col" className="py-2">{t("col.limits")}</th></tr></thead>
             <tbody>

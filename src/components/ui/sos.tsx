@@ -22,7 +22,7 @@ export function SOSButton({ onTrigger, mode = "tap", size = 192, disabled, label
   };
   return (
     <button type="button" disabled={disabled}
-      aria-label={label ?? (mode === "hold" ? t("buttonHoldAria") : t("buttonTapAria"))}
+      aria-label={label}
       onClick={mode === "tap" ? () => { navigator.vibrate?.(40); onTrigger(); } : undefined}
       onPointerDown={startHold} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop}
       onKeyDown={(e) => { if (mode === "hold" && (e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); startHold(); } }}
@@ -31,6 +31,7 @@ export function SOSButton({ onTrigger, mode = "tap", size = 192, disabled, label
       className="pulse-ring relative flex shrink-0 select-none flex-col items-center justify-center rounded-full bg-alert text-on-alert shadow-lg touch-manipulation disabled:opacity-60">
       <span className="font-display text-[2.6rem] font-bold leading-none tracking-wide">SOS</span>
       <span className="mt-2 px-6 text-center text-sm font-semibold">{mode === "hold" ? t("holdHint") : t("tapHint")}</span>
+      {!label && <span className="sr-only"> {mode === "hold" ? t("buttonHoldAria") : t("buttonTapAria")}</span>}
       {holding > 0 && (
         <svg aria-hidden className="absolute inset-0" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="47" fill="none" stroke="white" strokeWidth="4" strokeDasharray={`${holding * 295} 300`} transform="rotate(-90 50 50)" />
