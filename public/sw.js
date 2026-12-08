@@ -1,0 +1,88 @@
+/* RAKSHA service worker (hand-written, see docs/DECISIONS.md D12).
+ * - Offline: the emergency page, the app shell and static assets are cached. HTML is network-first,
+ *   so an online user always gets the latest version; offline falls back to the cached copy.
+ * - Push: shows the alert and confirms receipt to the server ("delivered" evidence, ARCHITECTURE §5).
+ * - Never caches API responses, tracking pages (/t/) or invitations (/invite/): they are personal.
+ */
+const VERSION = "raksha-v1";
+const DEV = new URL(self.location.href).searchParams.has("dev");
+const PRECACHE = ["/emergency", "/offline.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/favicon.svg"];
+const NEVER = [/^\/t\//, /^\/invite\//, /^\/api\//, /^\/auth\//, /^\/sign-in/];
+
+self.addEventListener("install", (e) => {
+  self.skipWaiting();
+  if (DEV) return;
+  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(PRECACHE.map((u) => c.add(u).catch(() => undefined)))));
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k !== VERSION) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", (e) => {
+  if (DEV) return;
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; // Supabase, map tiles: never cached here
+  if (NEVER.some((r) => r.test(url.pathname))) return;
+
+  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || /\.(woff2?|css)$/.test(url.pathname)) {
+    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
+      return res;
+    })));
+    return;
+  }
+  if (req.mode === "navigate") {
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(req);
+        if (res.ok && !res.headers.get("cache-control")?.includes("no-store")) {
+          const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy));
+        }
+        return res;
+      } catch {
+        return (await caches.match(req)) || (await caches.match("/emergency")) || (await caches.match("/offline.html")) ||
+          new Response("Offline. In an emergency call 112.", { headers: { "content-type": "text/plain; charset=utf-8" } });
+      }
+    })());
+  }
+});
+
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { d = { title: "RAKSHA", body: e.data ? e.data.text() : "" }; }
+  const show = self.registration.showNotification(d.title || "RAKSHA", {
+    body: d.body || "",
+    tag: d.tag || "raksha",
+    renotify: true,
+    requireInteraction: !!d.urgent,
+    icon: "/icons/icon-192.png",
+    badge: "/icons/badge-96.png",
+    vibrate: d.urgent ? [300, 100, 300, 100, 300] : undefined,
+    data: { url: d.url || "/" },
+  });
+  // Delivery receipt: the push reached this device. Signed per notification so it cannot be forged.
+  const receipt = d.receipt && d.nid && d.sig
+    ? fetch(d.receipt.url, {
+        method: "POST",
+        headers: { "content-type": "application/json", apikey: d.receipt.apikey, authorization: `Bearer ${d.receipt.apikey}` },
+        body: JSON.stringify({ p_notification: d.nid, p_sig: d.sig }),
+      }).catch(() => undefined)
+    : Promise.resolve();
+  e.waitUntil(Promise.all([show, receipt]));
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const target = (e.notification.data && e.notification.data.url) || "/";
+  e.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const c of all) if (c.url === target && "focus" in c) return c.focus();
+    return self.clients.openWindow(target);
+  })());
+});
