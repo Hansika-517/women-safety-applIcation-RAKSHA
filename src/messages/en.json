@@ -1,0 +1,1490 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "demoTitle": "Demo mode",
+    "demoBody": "This deployment uses a simulated channel for testing. Simulated messages are marked DEMO and reach no one.",
+    "emergencyNumbers": "Emergency numbers",
+    "errorTitle": "Something went wrong",
+    "errorBody": "This screen could not load. Your data is safe. If you are in danger, call 112 now.",
+    "forbiddenTitle": "Not available for your account",
+    "forbiddenBody": "This page is only for people with a specific role. An administrator grants roles.",
+    "goHome": "Go to the start page",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This link does not lead anywhere. If you need help now, call 112."
+  },
+  "nav": {
+    "appNav": "Main",
+    "publicNav": "Site",
+    "homeAria": "RAKSHA home",
+    "language": "Language",
+    "offline": "You are offline. Call 112 and the emergency numbers still work. Alerts will be sent when you reconnect.",
+    "openApp": "Open app",
+    "signIn": "Sign in",
+    "skip": "Skip to content",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "styleguide": "Style guide",
+    "buttonTapAria": "SOS: tap to start an alert to your trusted contacts",
+    "backendMissingTitle": "Server not configured",
+    "backendMissingBody": "This copy of RAKSHA is not connected to its server, so sign-in and alerts are unavailable. Call 112 and the emergency numbers still work.",
+    "home": "Home",
+    "journey": "Journey",
+    "places": "Places",
+    "contacts": "Contacts",
+    "more": "More"
+  },
+  "footer": {
+    "disclaimer": "RAKSHA alerts the people you choose. It does not contact the police or any emergency service. In an emergency, call 112.",
+    "project": "A Community Project by students of RNS Institute of Technology, CSE. SDGs 5, 11 and 16."
+  },
+  "landing": {
+    "headline": "Safety. Support. Solidarity.",
+    "lead": "One tap alerts the people you trust with your live location. They can open it in any browser, without installing anything. Journey check-ins and verified safe places help before anything goes wrong.",
+    "getStarted": "Get started",
+    "howItWorks": "How it works",
+    "supplementTitle": "RAKSHA supplements emergency services. It does not replace them.",
+    "supplementBody": "It never contacts the police for you. If you are in danger, call 112.",
+    "phasesTitle": "Before, during and after",
+    "before": {
+      "title": "Before",
+      "body": "Add trusted contacts who accept your invitation, set a PIN, run a drill, and plan journeys with a check-in time."
+    },
+    "during": {
+      "title": "During",
+      "body": "Tap SOS. After a short countdown you can cancel, your contacts get a link to your live location and can tell you they have seen it."
+    },
+    "after": {
+      "title": "After",
+      "body": "Mark yourself safe with your PIN, keep a private timeline, and find support services and your rights."
+    },
+    "honestTitle": "What we will not pretend",
+    "honest": {
+      "h1": "We show “delivered” or “seen” only when there is evidence for it.",
+      "h2": "No police or NGO is notified by this app. We never say otherwise.",
+      "h3": "A web app cannot track you in the background when the screen is off. We say so on every relevant screen.",
+      "h4": "Safe places are labelled by how they were checked. Unchecked data is marked as unchecked."
+    },
+    "seeStatus": "See what works today and what needs setup",
+    "title": "See what your contact sees",
+    "body": "A simulation of the alert status path. Nothing is sent.",
+    "contact": "Asha (trusted contact)",
+    "idle": "Press Start to step through an alert.",
+    "state0": "Queued on the server. Not yet sent.",
+    "state1": "Accepted by the delivery service (for example Telegram). This does not prove it reached the phone.",
+    "state2": "Delivered: the contact's device confirmed receipt.",
+    "state3": "Opened: the tracking link was opened. A link preview can also cause this.",
+    "state4": "Seen: Asha tapped “I've seen this”. Only this proves a person saw it.",
+    "start": "Start simulation",
+    "restart": "Restart"
+  },
+  "how": {
+    "title": "How it works",
+    "lead": "Every capability has a status and a class, so you know exactly what this version can and cannot do.",
+    "legendTitle": "Status and class",
+    "legend": {
+      "live": "Live: works in this version.",
+      "needs_key": "Needs key: built, but needs an account or API key the deployer must add.",
+      "demo": "Demo: simulated or limited, clearly labelled.",
+      "native": "Native: needs an installed native app; not possible in a browser.",
+      "not_built": "Not built: out of scope for this version."
+    },
+    "tableTitle": "Capabilities",
+    "col": {
+      "capability": "Capability",
+      "class": "Class",
+      "status": "Status",
+      "limits": "Limits"
+    },
+    "cap": {
+      "sos": {
+        "name": "SOS alert with cancellable countdown",
+        "limit": "Needs a connection to reach the server. If offline, it is stored and retried, and you can text contacts yourself."
+      },
+      "call112": {
+        "name": "Call 112",
+        "limit": "Opens your phone dialler. Works without sign-in or internet."
+      },
+      "push": {
+        "name": "Web push to contacts",
+        "limit": "Contacts must allow notifications. On iPhone they must add the page to the Home Screen first (iOS 16.4+)."
+      },
+      "telegram": {
+        "name": "Telegram alerts",
+        "limit": "Needs a Telegram bot token on the server. Telegram reports acceptance, not delivery."
+      },
+      "email": {
+        "name": "Email alerts",
+        "limit": "Needs an email provider key. Email is slow and only a backup."
+      },
+      "smsAuto": {
+        "name": "Automatic SMS",
+        "limit": "Not built. Sending SMS from a server in India needs DLT registration."
+      },
+      "smsDevice": {
+        "name": "Text from your own phone",
+        "limit": "Opens your SMS app with a prefilled message. You press send."
+      },
+      "tracking": {
+        "name": "Live location link",
+        "limit": "Updates while RAKSHA is open on your screen. Shows how old the last fix is."
+      },
+      "background": {
+        "name": "Background tracking",
+        "limit": "Browsers stop location when the screen is off or the app is closed."
+      },
+      "escalation": {
+        "name": "Escalation if no one responds",
+        "limit": "Runs on the server every 15 seconds, even if your phone is off."
+      },
+      "offline": {
+        "name": "Offline emergency numbers and outbox",
+        "limit": "Numbers and the last screen are cached. Alerts wait until you reconnect."
+      },
+      "journey": {
+        "name": "Journey check-in",
+        "limit": "If you miss a check-in, the server alerts contacts with your last known location."
+      },
+      "nearby": {
+        "name": "Nearby help",
+        "limit": "Uses public map data that RAKSHA has not checked, plus checked places."
+      },
+      "safePlaces": {
+        "name": "Verified safe places",
+        "limit": "Only places a moderator checked. Verification expires after 6 months."
+      },
+      "voice": {
+        "name": "Voice commands",
+        "limit": "Only while the app is open and you press the microphone. Browser support varies."
+      },
+      "sharing": {
+        "name": "Live sharing with a time limit",
+        "limit": "Only the contacts you choose. Stop works instantly."
+      },
+      "card": {
+        "name": "Emergency card",
+        "limit": "Self-reported. Encrypted. Shared only during an SOS if you opt in."
+      },
+      "dial": {
+        "name": "Helpline directory",
+        "limit": "Numbers checked on the date shown, with sources."
+      },
+      "messages": {
+        "name": "Quick messages",
+        "limit": "Not an emergency alert. Same delivery evidence rules."
+      },
+      "battery": {
+        "name": "Low-battery alert",
+        "limit": "Only in browsers that report battery level (mostly Chrome on Android)."
+      },
+      "a11y": {
+        "name": "Accessibility mode",
+        "limit": "Larger targets and text, high contrast, reduced motion."
+      },
+      "widgets": {
+        "name": "Home screen widgets",
+        "limit": "Needs a native app."
+      },
+      "shortcut": {
+        "name": "App shortcut",
+        "limit": "Long-press the installed app icon on Android. It still shows the countdown."
+      },
+      "police": {
+        "name": "Police or NGO dispatch",
+        "limit": "Not built. No authority is contacted by this app."
+      },
+      "mock": {
+        "name": "Simulated channel",
+        "limit": "For testing only. Refused in production. Marked DEMO everywhere."
+      }
+    },
+    "browserTitle": "What a browser app cannot do",
+    "browser": {
+      "b1": "Track location when the screen is off or the app is closed.",
+      "b2": "Send SMS without you pressing send.",
+      "b3": "Start an alert from the power or volume buttons.",
+      "b4": "Show home screen widgets.",
+      "b5": "Listen for a voice command in the background.",
+      "b6": "Guarantee push notifications on every phone (iPhone needs Home Screen install)."
+    },
+    "pwaTitle": "Why a web app and not an Android app",
+    "pwaBody": "The project synopsis describes an Android app. We built an installable web app so it works on any phone, and contacts can open alerts without installing anything. The limits above are the honest cost of that choice.",
+    "hostingTitle": "Where it runs",
+    "hostingBody": "The app is hosted on Vercel. Data, sign-in, scheduling and delivery run on Supabase in a region chosen by the deployer. Escalation and journey timers run on the server, not on your phone."
+  },
+  "about": {
+    "title": "About RAKSHA",
+    "lead": "RAKSHA is a college Community Project. It is free and it is not a commercial product.",
+    "projectTitle": "The project",
+    "projectBody": "Built by Computer Science and Engineering students at RNS Institute of Technology, Bengaluru, for SDG 5 (Gender Equality), SDG 11 (Sustainable Cities) and SDG 16 (Peace, Justice and Strong Institutions).",
+    "pwaTitle": "A web app, openly",
+    "pwaBody": "The synopsis describes an Android app. This version is an installable web app, so some things a native app could do are not possible:",
+    "native": {
+      "n1": "Location in the background with the screen off.",
+      "n2": "Automatic SMS without pressing send.",
+      "n3": "Triggering an alert from hardware buttons.",
+      "n4": "Home screen widgets.",
+      "n5": "Always-on voice wake word."
+    },
+    "refuseTitle": "What we chose not to build, and why",
+    "refuse": {
+      "heatmaps": {
+        "what": "Crime heatmaps or “unsafe area” scores",
+        "why": "They stigmatise neighbourhoods, often reflect reporting bias, and give false confidence."
+      },
+      "suspects": {
+        "what": "Reporting suspects or naming people",
+        "why": "Risk of defamation, harassment and mistaken identity. Infrastructure issues only."
+      },
+      "strangers": {
+        "what": "Alerting nearby strangers",
+        "why": "Unvetted responders can put you at greater risk. Only people you invited are alerted."
+      },
+      "recording": {
+        "what": "Covert audio or video recording",
+        "why": "Legal and consent problems, and it can endanger you if discovered."
+      },
+      "ai": {
+        "what": "AI danger prediction",
+        "why": "No reliable data, high risk of bias and false reassurance."
+      }
+    },
+    "logoTitle": "The symbol",
+    "logoBody": "A protective circle that is not fully closed, with a thread running through it: people who look out for each other, leaving room for you to choose.",
+    "creditsTitle": "Credits",
+    "creditsBody": "Map data © OpenStreetMap contributors, tiles by OpenFreeMap. Fonts are open source. Helpline numbers come from the official sources linked on the Emergency page."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "draftTitle": "Draft for review",
+    "draftBody": "This notice is written for the pilot and follows the spirit of India's Digital Personal Data Protection Act, 2023. It has not been reviewed by a lawyer.",
+    "collect": {
+      "title": "What we collect",
+      "body": "Your name, email, optional phone, language, your trusted contacts' names and contact details, your PIN as a one-way hash, and location only while you share it, during an SOS or on a journey. Optional emergency card details are encrypted."
+    },
+    "when": {
+      "title": "When location is collected",
+      "body": "Only during an SOS, a journey or a share you started, and only while RAKSHA is open. Never in the background and never for analytics."
+    },
+    "who": {
+      "title": "Who can see it",
+      "body": "Only the trusted contacts you chose, through a private link that expires or is revoked when you stop. Campus security sees your active alert only if you joined their organisation and opted in. Moderators never see your location."
+    },
+    "retention": {
+      "title": "How long we keep it",
+      "body": "Location points are deleted automatically after the period you choose (30 days by default, at most 90). Issue reports expire after 90 days. Delivery logs are kept for 30 days."
+    },
+    "rights": {
+      "title": "Your rights",
+      "body": "You can export all your data as JSON, delete your location history, and delete your account at any time from Settings. Deletion is immediate."
+    },
+    "never": {
+      "title": "What we never do",
+      "body": "No ads, no selling or sharing data, no tracking scripts, no coordinates or phone numbers in logs or analytics."
+    },
+    "security": {
+      "title": "Security",
+      "body": "Row-level security on every table, secrets only on the server, tracking links stored only as hashes, and encrypted emergency cards."
+    },
+    "children": {
+      "title": "Age",
+      "body": "The pilot is for adults aged 18 and over."
+    },
+    "contact": {
+      "title": "Contact",
+      "body": "Questions about your data go to the project team through the RNS Institute of Technology CSE department."
+    }
+  },
+  "terms": {
+    "title": "Terms of use",
+    "draftTitle": "Draft for review",
+    "draftBody": "These terms are written for the pilot and have not been reviewed by a lawyer.",
+    "supplement": {
+      "title": "RAKSHA supplements emergency services",
+      "body": "RAKSHA does not contact the police, ambulance or any authority. In an emergency, call 112."
+    },
+    "eligibility": {
+      "title": "Who can use it",
+      "body": "You must be 18 or older. Contacts must accept your invitation before they receive alerts."
+    },
+    "contacts": {
+      "title": "Your contacts",
+      "body": "Only add people who agreed to be your contact. Do not use RAKSHA to monitor anyone."
+    },
+    "places": {
+      "title": "Places and reports",
+      "body": "Report places and infrastructure honestly. Do not report people. Moderators may reject or remove anything."
+    },
+    "acceptable": {
+      "title": "Acceptable use",
+      "body": "No false alarms on purpose, no harassment, no attempts to break the service."
+    },
+    "availability": {
+      "title": "No guarantee",
+      "body": "Delivery depends on networks, phones and third-party services. Run drills to check your setup."
+    },
+    "liability": {
+      "title": "Liability",
+      "body": "This is a free student project provided as is. The team is not liable for failed or delayed alerts."
+    }
+  },
+  "emergency": {
+    "title": "Emergency numbers",
+    "lead": "These work without RAKSHA, without an account and without internet. Tap to call.",
+    "region": "India",
+    "source": "Checked on {date}",
+    "cached": "Saved copy. Shown because you are offline.",
+    "live": "Up to date",
+    "dialerNote": "Tapping a number opens your phone's dialler. RAKSHA does not place calls itself."
+  },
+  "learn": {
+    "title": "Learn",
+    "lead": "Short guides with sources, checked on the date shown.",
+    "back": "All guides",
+    "cached": "Saved copy. Shown because you are offline.",
+    "emptyTitle": "No guides yet",
+    "emptyBody": "Guides will appear here when they are published.",
+    "englishOnly": "This guide is in English only for now.",
+    "notFound": "This guide does not exist.",
+    "reviewed": "Checked on {date}",
+    "sourceLabel": "Source"
+  },
+  "signIn": {
+    "title": "Sign in",
+    "lead": "We send a 6-digit code to your email. No password needed.",
+    "adultsOnly": "The pilot is for adults aged 18 and over.",
+    "email": "Email",
+    "sendCode": "Send code",
+    "codeSent": "We sent a code to {email}. It can take a minute.",
+    "code": "6-digit code",
+    "verify": "Sign in",
+    "codeWrong": "That code is wrong or expired. Request a new one.",
+    "changeEmail": "Use a different email",
+    "google": "Continue with Google",
+    "rateLimited": "Too many attempts. Wait a minute and try again.",
+    "sendFailed": "Could not send the code. Check the address and your connection.",
+    "noBackend": "Sign-in is unavailable because this copy is not connected to its server.",
+    "emergencyTitle": "In danger right now?",
+    "emergencyBody": "You do not need an account to call for help."
+  },
+  "onboarding": {
+    "title": "Set up RAKSHA",
+    "step": {
+      "language": "Language",
+      "consent": "Consent",
+      "profile": "Profile",
+      "pin": "PIN",
+      "contacts": "Contacts",
+      "permissions": "Permissions",
+      "done": "Done"
+    },
+    "languageTitle": "Choose your language",
+    "languageNote": "Kannada and Hindi translations are pending review by native speakers.",
+    "consentTitle": "Before you start",
+    "consentSummary": "In short:",
+    "consent": {
+      "c1": "RAKSHA alerts only the trusted contacts you add. It never contacts the police.",
+      "c2": "Your location is shared only during an SOS, a journey or a share you start, and only while the app is open.",
+      "c3": "Contacts see your location through a private link that stops when you stop.",
+      "c4": "Location history is deleted automatically after 30 days unless you choose otherwise.",
+      "c5": "You can export or delete everything at any time."
+    },
+    "readPrivacy": "Read the full privacy notice",
+    "age": "I am 18 or older",
+    "consentCore": "I agree to the terms and the privacy notice",
+    "consentLocation": "Share my location with my chosen contacts during an SOS, journey or share",
+    "consentLocationHint": "Without this, alerts are sent without a location.",
+    "consentRequired": "Please confirm your age and agree to continue.",
+    "agree": "Agree and continue",
+    "profileTitle": "About you",
+    "name": "Your name",
+    "nameHint": "Shown to your contacts in alerts.",
+    "phone": "Your mobile number (optional)",
+    "phoneHint": "Lets contacts call you from the alert. Indian numbers can be typed without +91.",
+    "phoneInvalid": "Enter a valid mobile number.",
+    "saveFailed": "Could not save. Check your connection and try again.",
+    "continue": "Continue",
+    "skip": "Skip for now",
+    "pinTitle": "Set a PIN",
+    "pinBody": "Your PIN ends an alert, so someone who takes your phone cannot cancel it.",
+    "contactsTitle": "Add a trusted contact",
+    "contactsBody": "They receive an invitation and must accept before they get alerts. Add at least one.",
+    "addContact": "Add contacts",
+    "permTitle": "Permissions",
+    "permLocation": "Location",
+    "permLocationWhy": "Needed so contacts can find you during an alert.",
+    "permNotif": "Notifications",
+    "permNotifWhy": "So you know when a contact has seen your alert.",
+    "allow": "Allow",
+    "granted": "Allowed",
+    "deniedHelp": "Blocked. You can allow it in your browser's site settings.",
+    "notifUnsupported": "This browser does not support notifications. On iPhone, add RAKSHA to the Home Screen first.",
+    "pwaNote": "Tip: add RAKSHA to your home screen so it opens like an app and works offline.",
+    "doneTitle": "You are set up",
+    "doneBody": "Run a drill once your contacts have accepted, so you all know what an alert looks like.",
+    "drillTitle": "Try a drill",
+    "drillBody": "A drill sends a clearly marked TEST alert.",
+    "finish": "Go to home"
+  },
+  "home": {
+    "title": "Home",
+    "greeting": "Hello, {name}",
+    "greetingNoName": "Hello",
+    "sosHintTap": "Tap SOS. You have {n} seconds to cancel.",
+    "sosHintHold": "Hold SOS for 2 seconds. You then have {n} seconds to cancel.",
+    "sosRegion": "Emergency",
+    "activeTitle": "An alert is active",
+    "activeBody": "Your contacts are being alerted.",
+    "activeOpen": "Open alert",
+    "offlineTitle": "You are offline",
+    "offlineBody": "SOS will be stored and sent when you reconnect. Call 112 works now.",
+    "readinessTitle": "Readiness",
+    "readinessLoading": "Checking your setup…",
+    "readinessOk": "Everything important is set up.",
+    "readinessFix": "{count, plural, one {# thing needs attention} other {# things need attention}}",
+    "journeyTitle": "Journey",
+    "journeyBody": "Set an arrival time. If you do not check in, your contacts are alerted.",
+    "journeyStart": "Start a journey",
+    "journeyActive": "Journey in progress",
+    "journeyActiveBody": "Check in when you arrive.",
+    "journeyOpen": "Open journey",
+    "share": "Share live location",
+    "helpTitle": "Help nearby",
+    "helpNearby": "Find police, hospitals and safe places",
+    "callContact": "Call a contact",
+    "a11y": {
+      "call": "Call 112",
+      "safe": "Places",
+      "share": "Share",
+      "noAlert": "No active alert"
+    }
+  },
+  "sos": {
+    "buttonTapAria": "SOS: tap to start an alert to your trusted contacts",
+    "buttonHoldAria": "SOS: press and hold for 2 seconds to start an alert",
+    "tapHint": "Tap to alert",
+    "holdHint": "Hold to alert",
+    "call112": "Call 112",
+    "countdownTitle": "Sending alert",
+    "countdownBody": "Your trusted contacts will be alerted with your location.",
+    "cancel": "Cancel",
+    "sending": "Sending…",
+    "sendingBody": "Contacting the server. Keep this screen open.",
+    "discreetAria": "Sync",
+    "discreetCountdown": "Syncing in {n}…",
+    "discreetSending": "Syncing…",
+    "discreetCancel": "Cancel sync",
+    "notSent": "NOT SENT YET",
+    "notSentStored": "Your alert is saved on this phone and will be sent automatically when the connection returns.",
+    "notSentReason": {
+      "offline": "You are offline.",
+      "server": "The server could not be reached.",
+      "auth": "You are signed out. Sign in again to send."
+    },
+    "retryNow": "Try again now",
+    "smsFallback": "Text my contacts from my phone",
+    "smsOpened": "Your SMS app opened. Press send there.",
+    "smsNoNumbers": "No saved contact numbers on this phone.",
+    "smsBody": "SOS from {name} via RAKSHA at {time}. I need help.",
+    "smsNoLocation": "Location unavailable.",
+    "discard": "Discard this alert"
+  },
+  "alert": {
+    "title": "Alert",
+    "heading": "Alert active",
+    "headingAcked": "A contact has seen your alert",
+    "drillLabel": "TEST",
+    "elapsed": "Started {time} ago",
+    "delayed": "sent late because you were offline",
+    "noAuthority": "Your trusted contacts are being alerted. No police or emergency service is contacted by RAKSHA.",
+    "contactsTitle": "Your contacts",
+    "noContactsTitle": "No verified contacts",
+    "noContactsBody": "No one could be alerted. Call 112 or a contact directly.",
+    "noResponseTitle": "No one has confirmed yet",
+    "noResponseBody": "Re-alerting contacts (round {n}). Consider calling 112.",
+    "seen": "{name} has seen your alert",
+    "seenBody": "They tapped “I've seen this”.",
+    "locationTitle": "Your location",
+    "locationAge": "Last sent {age} s ago, accurate to about {acc} m",
+    "stale": "out of date",
+    "noLocation": "No location yet. Alerts were sent without it.",
+    "geoDenied": "Location is blocked. Allow it in browser settings so contacts can find you.",
+    "geoUnavailable": "Location is unavailable right now.",
+    "keepOpen": "Keep this screen open. Location stops updating when the screen is off.",
+    "mapAria": "Map of your last location",
+    "timeline": "Timeline",
+    "evidenceNote": "Times are recorded by the server. This is a personal record, not legal evidence.",
+    "imSafe": "I'm safe",
+    "falseAlarm": "False alarm",
+    "falseAlarmTitle": "Mark as false alarm?",
+    "falseAlarmBody": "Your contacts will be told it was a false alarm.",
+    "noPinConfirm": "End alert",
+    "pinWrong": "Wrong PIN.",
+    "pinLocked": "Too many wrong attempts. Wait a few minutes.",
+    "endFailed": "Could not end the alert. Check your connection.",
+    "safeTitle": "You marked yourself safe",
+    "safeBody": "Your contacts have been told.",
+    "endedTitle": "Alert ended",
+    "endedBody": "Location sharing has stopped.",
+    "cancelledTitle": "Alert cancelled",
+    "cancelledBody": "Your contacts were told it was a false alarm.",
+    "followUp": "If something happened, support is available.",
+    "support": "Find support",
+    "home": "Back to home",
+    "callName": "Call {name}",
+    "you": "You",
+    "loadFailed": "Could not load the alert.",
+    "notFound": "Alert not found.",
+    "offlineTitle": "Offline",
+    "offlineBody": "Updates will resume when you reconnect.",
+    "discreetEnter": "Discreet screen",
+    "discreetExit": "Exit",
+    "discreetStatus": "{n, plural, one {# update} other {# updates}}{seen, select, yes { · confirmed} other {}}",
+    "neutralTitle": "Notes",
+    "neutralEnded": "Done.",
+    "neutralOk": "OK"
+  },
+  "delivery": {
+    "step": {
+      "queued": "Queued",
+      "accepted": "Sent",
+      "delivered": "Delivered",
+      "opened": "Opened",
+      "acknowledged": "Seen"
+    },
+    "summary": {
+      "queued": "Queued",
+      "accepted": "Sent, delivery not confirmed",
+      "delivered": "Delivered to device",
+      "opened": "Link opened",
+      "acknowledged": "Seen"
+    },
+    "channel": {
+      "push": "Push",
+      "telegram": "Telegram",
+      "email": "Email",
+      "sms_gateway": "SMS",
+      "mock": "Simulated"
+    },
+    "channelState": {
+      "queued": "Queued",
+      "accepted": "Accepted by service",
+      "delivered": "Delivered",
+      "opened": "Opened",
+      "acknowledged": "Seen",
+      "failed": "Failed",
+      "skipped": "Not available"
+    },
+    "seenBy": "Seen by {name}",
+    "failedAll": "Not delivered",
+    "noChannel": "No working channel",
+    "retrying": "retry {n}",
+    "noReceipts": "this service does not confirm delivery",
+    "openedMaybePreview": "The link was opened. A chat app's link preview can also do this."
+  },
+  "contacts": {
+    "title": "Trusted contacts",
+    "lead": "Up to 5 people. Each must accept your invitation before they receive alerts.",
+    "add": "Add contact",
+    "addTitle": "Add a trusted contact",
+    "edit": "Edit",
+    "editTitle": "Edit contact",
+    "name": "Name",
+    "relationship": "Relationship (optional)",
+    "phone": "Mobile number",
+    "phoneHint": "Used for calling and texting from your phone. RAKSHA does not send SMS.",
+    "phoneInvalid": "Enter a valid mobile number.",
+    "email": "Email (optional)",
+    "emailHint": "Backup channel if email is enabled on this server.",
+    "language": "Their language",
+    "languageHint": "Alerts to them are written in this language.",
+    "tierLabel": "When to alert",
+    "tierHint": "Escalation contacts are alerted only if no one responds.",
+    "tier": {
+      "immediate": "Immediately",
+      "escalation": "If no one responds"
+    },
+    "priority": "Order",
+    "save": "Save",
+    "saveFailed": "Could not save. Check your connection.",
+    "max": "You already have 5 contacts. Remove one to add another.",
+    "emptyTitle": "No contacts yet",
+    "emptyBody": "Add someone you trust. They will get an invitation link.",
+    "inviteTitle": "Invite {name}",
+    "inviteBody": "Send this link to {name}. They accept and choose how to receive alerts. The link expires in 7 days.",
+    "inviteMessage": "I'd like you to be one of my trusted contacts on RAKSHA, a safety app. If I ever need help you would get an alert with my location. Please open this link to accept: {url}",
+    "inviteNote": "Only send it to the person themselves.",
+    "shareInvite": "Share invitation",
+    "smsInvite": "Send by SMS",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "createInvite": "Create invitation",
+    "resendInvite": "New invitation link",
+    "pendingHelp": "Waiting for them to accept.",
+    "declinedHelp": "They declined. They will not receive alerts.",
+    "noChannel": "Accepted, but no working channel yet. Ask them to open the invitation again and turn on notifications or Telegram.",
+    "channelsLink": "Channels",
+    "channel": {
+      "push": "Push",
+      "telegram": "Telegram",
+      "email": "Email",
+      "sms_gateway": "SMS",
+      "mock": "Simulated"
+    },
+    "health": {
+      "ok": "working",
+      "failing": "failing",
+      "unknown": "not tested"
+    },
+    "test": "Send test",
+    "testTitle": "Test alert to {name}",
+    "testSent": "A test message was queued. Status updates below.",
+    "testStatus": {
+      "queued": "Queued",
+      "retry": "Retrying",
+      "sending": "Sending",
+      "accepted": "Accepted by service",
+      "delivered": "Delivered",
+      "failed": "Failed",
+      "skipped": "Not available"
+    },
+    "testFail": {
+      "not_verified": "This contact has not accepted yet.",
+      "rate_limited": "Too many tests. Try again later.",
+      "no_live_channel": "This contact has no working channel.",
+      "error": "Could not send the test."
+    },
+    "refresh": "Refresh",
+    "call": "Call",
+    "remove": "Remove",
+    "removeTitle": "Remove {name}?",
+    "removeBody": "They will stop receiving alerts and lose access to any shared location immediately.",
+    "howTitle": "How contacts receive alerts",
+    "howBody": "Through browser notifications or Telegram, chosen by them when they accept. RAKSHA shows “delivered” only when their device confirms it.",
+    "backToOnboarding": "Continue setup"
+  },
+  "invite": {
+    "title": "Invitation",
+    "heading": "{name} wants you as a trusted contact",
+    "intro": "{name} uses RAKSHA, a safety app. If they ever need help, you would receive an alert with their live location.",
+    "someone": "Someone",
+    "receiveTitle": "What you would receive",
+    "receive": {
+      "r1": "An alert if {name} presses SOS, with a link to their live location.",
+      "r2": "An alert if {name} misses a journey check-in.",
+      "r3": "Optional live location shares from {name}, for a limited time.",
+      "r4": "Occasional test messages marked TEST.",
+      "r5": "Nothing else. No ads and no account needed."
+    },
+    "expectTitle": "What is expected of you",
+    "expect": {
+      "e1": "Open the alert and tap “I've seen this” so they know someone is responding.",
+      "e2": "Try to call them. If you think they are in danger, call 112.",
+      "e3": "RAKSHA does not contact the police. You decide what to do."
+    },
+    "accept": "Accept",
+    "decline": "Decline",
+    "acceptedTitle": "You accepted",
+    "acceptedBody": "Now choose how you want to receive alerts from {name}.",
+    "declinedTitle": "You declined",
+    "declinedBody": "You will not receive alerts. You can close this page.",
+    "invalidTitle": "Invitation not valid",
+    "invalidBody": "This link has expired, was replaced, or was already used. Ask for a new one.",
+    "unavailable": "The service is unavailable right now. Try again later.",
+    "connectTitle": "How to receive alerts",
+    "connectBody": "Choose at least one. Both is best.",
+    "pushTitle": "Notifications on this device",
+    "pushBody": "Get alerts in this browser, even when the page is closed.",
+    "pushEnable": "Turn on notifications",
+    "pushDenied": "Notifications are blocked. Allow them in your browser settings.",
+    "pushError": "Could not turn on notifications. Try Telegram instead.",
+    "pushUnsupported": "This browser does not support notifications.",
+    "iosNote": "On iPhone: tap Share, then Add to Home Screen, open it from there, and turn on notifications (iOS 16.4 or later).",
+    "telegramTitle": "Telegram",
+    "telegramBody": "Get alerts from the RAKSHA bot in Telegram.",
+    "telegramOpen": "Open Telegram",
+    "telegramNotConfigured": "Telegram is not set up on this server.",
+    "connected": "Connected",
+    "testNote": "{name} can send you a test to check it works.",
+    "footer": "RAKSHA is a community project. It never contacts the police."
+  },
+  "track": {
+    "title": "Live location",
+    "titleAlert": "{name} needs help",
+    "sosHeading": "{name} has sent an SOS",
+    "journeyHeading": "{name} missed a journey check-in",
+    "journeyShare": "{name} is sharing a journey with you",
+    "manualShare": "{name} is sharing their location with you",
+    "journeyInfo": "Going to {dest}, expected by {time}",
+    "since": "Since {time}",
+    "until": "Until {time}",
+    "noAuthority": "RAKSHA has not contacted the police. If you think they are in danger, call 112.",
+    "duress": "Warning: {name} may be under pressure. The alert looked cancelled on their phone, but it is still active.",
+    "respond": "I've seen this",
+    "respondHint": "Lets them know someone is responding.",
+    "ackDone": "They have been told",
+    "ackDoneBody": "{name} can see that you responded.",
+    "ackError": "Could not send. Try again.",
+    "othersResponding": "Also responding: {names}",
+    "callHer": "Call {name}",
+    "noPhone": "No phone number shared.",
+    "locationTitle": "Location",
+    "updated": "Updated {age} s ago",
+    "accuracy": "accurate to about {m} m",
+    "battery": "Battery {pct}%",
+    "staleWarn": "This location is out of date. Their phone may be off, or the app closed.",
+    "noLocationTitle": "No location yet",
+    "noLocationBody": "Their phone has not sent a location. Try calling.",
+    "mapAria": "Map with {name}'s last location",
+    "openMap": "Open in map",
+    "directions": "Directions",
+    "coords": "{lat}, {lng}",
+    "cardTitle": "Emergency card",
+    "cardSelfReported": "Self-reported by them. Not verified.",
+    "card": {
+      "blood_group": "Blood group",
+      "allergies": "Allergies",
+      "conditions": "Conditions",
+      "medicines": "Medicines",
+      "notes": "Notes"
+    },
+    "resolved": "{name} marked themselves safe",
+    "resolvedBody": "Location sharing has ended.",
+    "cancelled": "{name} cancelled the alert (false alarm)",
+    "stopped": "{name} stopped sharing",
+    "testTitle": "TEST alert",
+    "testBody": "This is a drill. No action needed.",
+    "invalidTitle": "Link not valid",
+    "invalidBody": "This link has expired or was revoked.",
+    "errorTitle": "Could not load",
+    "errorBody": "Check your connection. This page refreshes automatically.",
+    "unavailable": "The service is unavailable right now.",
+    "someone": "Someone",
+    "footer": "RAKSHA · Safety. Support. Solidarity."
+  },
+  "journey": {
+    "title": "Journey",
+    "lead": "Tell your contacts where you are going and when you expect to arrive. If you do not check in, they are alerted.",
+    "destination": "Where to (optional)",
+    "destinationHint": "A short label like “Home” or “Hostel”. Contacts see it.",
+    "arriveIn": "Expect to arrive in",
+    "minutes": "{n, plural, one {# minute} other {# minutes}}",
+    "grace": "Grace period",
+    "graceHint": "After the arrival time, you get this long to check in before contacts are alerted.",
+    "shareLive": "Share live location during the journey",
+    "shareLiveHint": "Contacts can see your location while the app is open.",
+    "limitsTitle": "How this works",
+    "limitsBody": "The timer runs on the server, so contacts are alerted even if your phone dies. They get your last known location, which may be old if the app was closed.",
+    "start": "Start journey",
+    "startFailed": "Could not start. Check your connection.",
+    "alreadyOpen": "You already have a journey in progress.",
+    "viewTitle": "Journey",
+    "to": "To {dest}",
+    "path": {
+      "planned": "Planned",
+      "travelling": "Travelling",
+      "due": "Due",
+      "arrived": "Arrived"
+    },
+    "dueIn": "Due in {time} (at {at})",
+    "dueNow": "Due now. Check in if you have arrived.",
+    "overdueTitle": "You have not checked in",
+    "overdueBody": "Contacts will be alerted in {time}. Check in or extend now.",
+    "overdueSending": "Alerting your contacts…",
+    "alertedTitle": "Your contacts were alerted",
+    "alertedBody": "You missed your check-in, so an alert was sent with your last known location.",
+    "alertAlreadySent": "The alert had already been sent. Open it to mark yourself safe.",
+    "openAlert": "Open alert",
+    "completedTitle": "Arrived",
+    "completedBody": "You checked in. Sharing has stopped.",
+    "cancelledTitle": "Journey cancelled",
+    "cancelledBody": "Sharing has stopped.",
+    "checkin": "I've arrived safely",
+    "extend": "+{n} min",
+    "serverNote": "Keep this screen open to share live location. The check-in timer runs on the server either way.",
+    "cancel": "Cancel journey",
+    "cancelTitle": "Cancel journey",
+    "cancelBody": "Enter your PIN to cancel.",
+    "pinWrong": "Wrong PIN.",
+    "newJourney": "New journey",
+    "home": "Home",
+    "notFound": "Journey not found."
+  },
+  "share": {
+    "title": "Share live location",
+    "lead": "Choose who can see your location and for how long. You can stop at any time.",
+    "recipients": "Share with",
+    "noVerified": "No contacts have accepted yet.",
+    "addContacts": "Add contacts",
+    "duration": "For how long",
+    "minutes": "{n, plural, one {# minute} other {# minutes}}",
+    "battery": "Tell them if my battery gets low",
+    "batteryHint": "Sends one message when battery drops below 15%.",
+    "batteryUnsupported": "This browser does not report battery level, so low-battery alerts are unavailable.",
+    "browserLimit": "Location updates only while RAKSHA is open on screen.",
+    "start": "Start sharing",
+    "startFailed": "Could not start sharing.",
+    "activeTitle": "Sharing now",
+    "activeUntil": "Until {time}",
+    "lastSent": "Last location sent at {time}",
+    "waitingFix": "Waiting for a location fix…",
+    "offlinePaused": "Offline: updates paused.",
+    "geoDenied": "Location is blocked. Allow it in browser settings.",
+    "keepOpen": "Keep this screen open.",
+    "keepOpenAwake": "Keep this screen open. The screen will stay on.",
+    "stop": "Stop sharing",
+    "stopTitle": "Stop sharing?",
+    "stopBody": "Your contacts lose access immediately.",
+    "stopPending": "Stopping…",
+    "stopPendingBody": "Waiting for the server to confirm.",
+    "stopOffline": "You are offline. Sharing stops on the server when you reconnect, or when the time runs out.",
+    "stopped": "Sharing stopped. Links no longer work.",
+    "recallNote": "Stopping prevents new views. It cannot erase what someone already saw."
+  },
+  "sharing": {
+    "banner": "{count, plural, one {Sharing location with {names}} other {Sharing location with {names}}}",
+    "manage": "Manage"
+  },
+  "readiness": {
+    "title": "Readiness",
+    "lead": "Concrete checks with a fix for each. There is no safety score.",
+    "summary": "{done} of {total} ready",
+    "ok": "Ready",
+    "notOk": "Needs attention",
+    "fixIt": "Fix this",
+    "allowLocation": "Allow location",
+    "severity": {
+      "critical": "Critical",
+      "important": "Important",
+      "nice": "Recommended"
+    },
+    "checks": {
+      "contacts": {
+        "title": "At least one contact accepted",
+        "ok": "You have verified contacts.",
+        "fix": "Add a contact and ask them to accept."
+      },
+      "channels": {
+        "title": "A contact can receive alerts",
+        "ok": "At least one contact has notifications or Telegram on.",
+        "fix": "Ask a contact to open their invitation and turn on notifications or Telegram."
+      },
+      "failing": {
+        "title": "No failing channels",
+        "ok": "No delivery failures recently.",
+        "fix": "A contact's channel is failing. Send them a test."
+      },
+      "location": {
+        "title": "Location allowed",
+        "ok": "This browser can share your location.",
+        "fix": "Allow location for this site."
+      },
+      "connectivity": {
+        "title": "Online",
+        "ok": "You are connected.",
+        "fix": "You are offline. Alerts will wait until you reconnect."
+      },
+      "server": {
+        "title": "Alert service running",
+        "ok": "The server sent alerts within the last 2 minutes.",
+        "fix": "The alert service has not run recently. Call 112 in an emergency."
+      },
+      "pin": {
+        "title": "PIN set",
+        "ok": "Your PIN protects ending an alert.",
+        "fix": "Set a PIN in Settings."
+      },
+      "notifications": {
+        "title": "Notifications on",
+        "ok": "You will know when someone sees your alert.",
+        "fix": "Turn on notifications in Settings."
+      },
+      "phone": {
+        "title": "Your phone number",
+        "ok": "Contacts can call you from the alert.",
+        "fix": "Add your number in Settings."
+      },
+      "drill": {
+        "title": "Drill in the last 90 days",
+        "ok": "You ran a drill recently.",
+        "fix": "Run a drill below."
+      }
+    },
+    "drillTitle": "Run a drill",
+    "drillBody": "A drill sends a real alert marked TEST to your contacts, so everyone knows what to expect.",
+    "drillNote": "Tell your contacts first so they are not alarmed.",
+    "lastDrill": "Last drill: {when}",
+    "runDrill": "Start drill"
+  },
+  "history": {
+    "title": "History",
+    "lead": "Your past alerts and drills.",
+    "empty": "No alerts yet",
+    "emptyBody": "Alerts and drills will appear here.",
+    "drill": "Drill",
+    "hasNotes": "notes",
+    "source": {
+      "button": "SOS button",
+      "voice": "Voice",
+      "journey": "Missed check-in",
+      "drill": "Drill"
+    },
+    "status": {
+      "active": "Active",
+      "acknowledged": "Seen",
+      "resolved": "Safe",
+      "cancelled": "False alarm"
+    },
+    "itemTitle": "Alert record",
+    "notEvidenceTitle": "Not legal evidence",
+    "notEvidence": "This is a personal record with server times. If you want to report an incident, you can file a Zero FIR at any police station.",
+    "started": "Started",
+    "deviceTime": "Pressed on device",
+    "statusLabel": "Status",
+    "ended": "Ended",
+    "timeline": "Timeline",
+    "deliveries": "Deliveries",
+    "notes": "Your notes",
+    "notesHint": "Private. Only you can see them.",
+    "saveNotes": "Save notes",
+    "notesSaved": "Saved",
+    "print": "Print or save as PDF",
+    "notAvailable": "This record is not available."
+  },
+  "events": {
+    "created": "Alert created",
+    "queued": "Alerts queued for contacts",
+    "escalated": "Re-alerted contacts",
+    "link_opened": "Tracking link opened",
+    "acknowledged": "A contact responded",
+    "resolved": "Marked safe",
+    "cancelled": "Marked false alarm",
+    "no_live_channel": "A contact had no working channel",
+    "delivery_failed": "A delivery failed",
+    "journey_missed_checkin": "Journey check-in missed",
+    "campus_responding": "Campus security responded",
+    "pin_failed": "Wrong PIN entered"
+  },
+  "messages": {
+    "title": "Quick message",
+    "lead": "Send a short message to your contacts.",
+    "notSos": "This is not an emergency alert. For an emergency, use SOS or call 112.",
+    "body": "Message",
+    "includeLocation": "Include my current location",
+    "includeLocationHint": "A one-time location, not live tracking.",
+    "preview": "Preview",
+    "previewLocation": "+ link to my location",
+    "send": "Send",
+    "noFix": "Could not get your location. Untick the box to send without it.",
+    "rateLimited": "Too many messages. Try again later.",
+    "noChannel": "None of the chosen contacts has a working channel.",
+    "failed": "Could not send. Check your connection.",
+    "statusTitle": "Status",
+    "statusNote": "“Accepted by service” does not prove the message reached them."
+  },
+  "settings": {
+    "title": "Settings",
+    "save": "Save",
+    "saved": "Saved",
+    "saveFailed": "Could not save. Check your connection.",
+    "profile": "Profile",
+    "displayName": "Your name",
+    "displayNameHint": "Shown to your contacts.",
+    "phone": "Your mobile number",
+    "phoneHint": "Lets contacts call you from an alert.",
+    "phoneInvalid": "Enter a valid mobile number.",
+    "email": "Signed in as {email}",
+    "languageTheme": "Language and appearance",
+    "language": "Language",
+    "languageHint": "Kannada and Hindi are pending native-speaker review.",
+    "theme": "Theme",
+    "themes": {
+      "system": "Same as device",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "sosTitle": "SOS",
+    "triggerStyle": "How SOS starts",
+    "tap": "Tap",
+    "tapHint": "One tap, then a countdown you can cancel.",
+    "hold": "Press and hold",
+    "holdHint": "Hold for 2 seconds. Fewer accidental alerts.",
+    "countdown": "Countdown",
+    "countdownHint": "Time to cancel before the alert is sent.",
+    "seconds": "{n, plural, one {# second} other {# seconds}}",
+    "ackTimeout": "Re-alert if no one responds within",
+    "ackTimeoutHint": "Escalation contacts are added after this time.",
+    "minutesN": "{n, plural, one {# minute} other {# minutes}}",
+    "discreet": "Discreet countdown",
+    "discreetHint": "The countdown looks like a plain sync screen with no RAKSHA name.",
+    "voice": "Voice commands",
+    "voiceHint": "Shows a microphone button. Only listens while you press it.",
+    "accessibility": "Accessibility",
+    "a11yMode": "Accessibility mode",
+    "a11yModeHint": "Larger text and buttons, simpler home screen.",
+    "contrast": "High contrast",
+    "motion": "Reduce motion",
+    "pinTitle": "PIN",
+    "pinBody": "Your PIN is needed to end an alert or cancel a journey.",
+    "pinChange": "Set or change PIN",
+    "pinSaved": "PIN saved",
+    "cardLink": "Emergency card",
+    "notifications": "Notifications",
+    "notificationsBody": "Get notified when a contact sees your alert.",
+    "pushEnable": "Turn on for this device",
+    "pushOn": "Notifications are on for this device.",
+    "pushDenied": "Notifications are blocked. Allow them in browser settings.",
+    "pushUnsupported": "This browser does not support notifications. On iPhone, add RAKSHA to the Home Screen first.",
+    "thisDevice": "This device",
+    "remove": "Remove",
+    "viewers": "Who can see me",
+    "viewersBody": "People who can open your location right now. Revoking takes effect immediately.",
+    "noViewers": "No one can see your location right now.",
+    "purpose": {
+      "sos": "SOS",
+      "journey": "Journey",
+      "manual": "Live share"
+    },
+    "since": "since {time}",
+    "until": "until {time}",
+    "opened": "opened",
+    "revoke": "Revoke",
+    "campus": "Campus",
+    "campusBody": "If your college gave you a join code, campus security can see your active alerts, but only if you opt in.",
+    "campusOptIn": "Let {name} security see my active alerts",
+    "campusOptInHint": "Only during an active SOS. You can turn this off any time.",
+    "joinCode": "Join code",
+    "join": "Join",
+    "joined": "Joined {name}",
+    "badCode": "That code is not valid.",
+    "data": "Your data",
+    "retention": "Keep location history for",
+    "retentionHint": "Older location points are deleted automatically.",
+    "days": "{n, plural, one {# day} other {# days}}",
+    "export": "Export my data (JSON)",
+    "deleteHistory": "Delete location history",
+    "deleteHistoryBody": "All stored location points are deleted now. Active shares stop.",
+    "historyDeleted": "Location history deleted.",
+    "signOut": "Sign out",
+    "deleteAccount": "Delete account",
+    "deleteAccountBody": "Deletes your profile, contacts, alerts, location history and everything else. This cannot be undone.",
+    "typeDelete": "Type DELETE to confirm",
+    "deleteAccountConfirm": "Your account and all data will be deleted now.",
+    "delete": "Delete"
+  },
+  "card": {
+    "title": "Emergency card",
+    "lead": "Optional medical details for your contacts during an SOS.",
+    "privacy": "Encrypted on the server. Shared only during an active SOS, only with contacts you alerted, and only if you turn sharing on.",
+    "blood": "Blood group",
+    "bloodUnknown": "Don't know / prefer not to say",
+    "allergies": "Allergies",
+    "conditions": "Medical conditions",
+    "medicines": "Medicines",
+    "notes": "Other notes",
+    "share": "Share during an SOS",
+    "shareHint": "Contacts see this on the alert page, marked as self-reported.",
+    "preview": "What contacts would see",
+    "previewOff": "Nothing. Sharing is off.",
+    "save": "Save",
+    "saved": "Saved",
+    "delete": "Delete card",
+    "deleteBody": "Your emergency card will be deleted.",
+    "deleted": "Deleted"
+  },
+  "pin": {
+    "label": "PIN",
+    "format": "4 to 8 digits.",
+    "current": "Current PIN",
+    "currentWrong": "Current PIN is wrong.",
+    "new": "New PIN",
+    "newHint": "4 to 8 digits. Not your phone unlock code.",
+    "repeat": "Repeat PIN",
+    "mismatch": "The PINs do not match.",
+    "duressOpt": "Also set a duress PIN (optional)",
+    "duress": "Duress PIN",
+    "duressExplain": "If someone forces you to cancel an alert, enter the duress PIN. The screen looks like the alert ended, but it continues and your contacts are told you may be under pressure.",
+    "duressWarn": "Only use this if you understand it. Your contacts will see a warning.",
+    "duressFormat": "The duress PIN must be 4 to 8 digits and different from your PIN.",
+    "save": "Save PIN",
+    "saved": "PIN saved",
+    "saveFailed": "Could not save the PIN.",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "places": {
+    "title": "Places",
+    "nearbyTitle": "Help nearby",
+    "lead": "Police, hospitals, pharmacies and safe places near you, with how each was checked.",
+    "tier": {
+      "partner": "Partner",
+      "verified": "Verified",
+      "public_listing": "Public map listing (not checked by RAKSHA)",
+      "community_suggestion": "Community suggestion (unverified)"
+    },
+    "kind": {
+      "police": "Police",
+      "hospital": "Hospital",
+      "pharmacy": "Pharmacy",
+      "shop": "Shop",
+      "campus_security": "Campus security",
+      "safe_place": "Safe place",
+      "ngo": "Support organisation",
+      "other": "Other"
+    },
+    "offer": {
+      "wait_inside": "You can wait inside",
+      "phone_charging": "Phone charging",
+      "call_help": "Staff will call for help",
+      "water": "Drinking water",
+      "first_aid": "First aid",
+      "staff_24h": "Staffed 24 hours"
+    },
+    "method": {
+      "visit": "visit",
+      "phone": "phone call",
+      "document": "documents"
+    },
+    "lastVerified": "Checked {date} by {method}",
+    "notVerified": "Not checked by RAKSHA",
+    "noGuarantee": "Being listed is not a guarantee of safety or service.",
+    "osmSource": "From OpenStreetMap, refreshed {date}",
+    "attribution": "© OpenStreetMap contributors",
+    "filter": "Show",
+    "filterAll": "All",
+    "filterSafe": "Safe places only",
+    "view": {
+      "list": "List",
+      "map": "Map"
+    },
+    "listAria": "Places list",
+    "mapAria": "Map of nearby places",
+    "locating": "Finding your location…",
+    "useLocation": "Use my location",
+    "yourLocation": "You",
+    "near": "Near {place}",
+    "viewAs": "Search near",
+    "deniedTitle": "Location is off",
+    "deniedBody": "Choose an area instead, or allow location in browser settings.",
+    "emptyTitle": "Nothing found nearby",
+    "emptyBody": "Try a larger area or another category. In an emergency, call 112.",
+    "emptySafe": "No checked safe places here yet.",
+    "unavailable": "Places are unavailable right now. Emergency numbers still work.",
+    "noBackend": "Places need the server, which is not connected.",
+    "call": "Call",
+    "directions": "Directions",
+    "hours": "Opening hours",
+    "hoursHint": "For example “Mo-Su 09:00-21:00” or “24/7”.",
+    "offers": "Offers",
+    "report": "Report a problem",
+    "reportTitle": "Problem with {name}",
+    "reportCategory": "What is wrong?",
+    "reportCat": {
+      "closed": "Closed or does not exist",
+      "wrong_info": "Wrong details",
+      "unsafe": "Felt unsafe here",
+      "refused_help": "Refused to help",
+      "other": "Other"
+    },
+    "reportDetails": "Details (optional)",
+    "reportDetailsHint": "Describe the place, not people.",
+    "reportSerious": "This is serious",
+    "reportSeriousHint": "The place is hidden until a moderator reviews it.",
+    "reportSend": "Send report",
+    "reportThanks": "Thank you. A moderator will review it.",
+    "reportHidden": "Thank you. The place is hidden until reviewed.",
+    "reportQueued": "Report saved.",
+    "reportError": "Could not send the report.",
+    "reportOn": "Report: {place}",
+    "issuesTitle": "Reported issues nearby",
+    "issuesNote": "Infrastructure problems reported by users and approved by a moderator. Locations are approximate.",
+    "issue": {
+      "poor_lighting": "Poor lighting",
+      "broken_streetlight": "Broken streetlight",
+      "unsafe_footpath": "Unsafe footpath",
+      "no_shelter": "No shelter",
+      "other": "Other"
+    },
+    "issueCat": {
+      "poor_lighting": "Poor lighting",
+      "broken_streetlight": "Broken streetlight",
+      "unsafe_footpath": "Unsafe footpath",
+      "no_shelter": "No shelter",
+      "other": "Other"
+    },
+    "reportIssue": "Report an infrastructure issue",
+    "suggest": "Suggest a place",
+    "partnerApply": "Become a safe place partner",
+    "signInToSuggest": "Sign in to suggest places or report issues.",
+    "suggestTitle": "Suggest a place",
+    "suggestLead": "Know a place where someone could wait safely? A moderator reviews every suggestion before it appears, labelled as a community suggestion.",
+    "suggestThanks": "Thank you. A moderator will review it.",
+    "duplicate": "This place is already listed.",
+    "rateLimited": "Too many submissions today. Try again tomorrow.",
+    "submitFailed": "Could not submit. Check your connection.",
+    "placeName": "Name of the place",
+    "placeKind": "Type",
+    "address": "Address or landmark",
+    "useMyLocation": "Use my current location",
+    "orArea": "Or choose an area",
+    "chooseArea": "Choose an area",
+    "noFix": "Could not get your location. Choose an area instead.",
+    "locationSetGps": "Location set from your phone.",
+    "locationSetArea": "Location set to the area centre.",
+    "locationNotSet": "No location chosen yet.",
+    "submit": "Submit",
+    "issueTitle": "Report an infrastructure issue",
+    "issueLead": "Poor lighting, broken streetlights, unsafe footpaths. Approved reports help the community and can be shared with civic bodies.",
+    "issueNotPeople": "Report places and infrastructure only. Never people.",
+    "issueCategory": "Issue",
+    "issueRounded": "Your location is rounded to about 100 m before it is stored. Reports expire after 90 days.",
+    "issueThanks": "Thank you. A moderator will review it.",
+    "details": "Details (optional)",
+    "detailsHint": "What is the problem? Do not include names or faces.",
+    "photo": "Photo (optional)",
+    "photoHint": "Location data is removed from the photo on your phone before upload. Do not include faces or number plates.",
+    "mySubmissions": "Your submissions",
+    "modStatus": {
+      "pending": "Pending review",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "needs_info": "Needs more information",
+      "suspended": "Suspended"
+    }
+  },
+  "partner": {
+    "applyTitle": "Become a safe place partner",
+    "applyLead": "Shops, pharmacies, hostels and offices can commit to helping someone who feels unsafe. A moderator checks every application by phone or visit.",
+    "phone": "Phone number of the place",
+    "phoneInvalid": "Enter a valid phone number.",
+    "person": "Contact person",
+    "offers": "What you can offer",
+    "offer": {
+      "wait_inside": "Let someone wait inside",
+      "phone_charging": "Phone charging",
+      "call_help": "Call family or 112 for them",
+      "water": "Drinking water",
+      "first_aid": "First aid kit",
+      "staff_24h": "Staffed 24 hours"
+    },
+    "commitmentTitle": "The partner commitment",
+    "commitment1": "Staff will let a person who feels unsafe wait inside during opening hours.",
+    "commitment2": "Staff will help them call family, a contact or 112, and will not ask for payment.",
+    "commitment3": "Staff will not share her details or photos with anyone.",
+    "commitment4": "We will keep our hours and phone up to date, and accept re-verification every 6 months.",
+    "commit": "We accept the partner commitment",
+    "reviewNote": "Nothing is listed until a moderator verifies it.",
+    "thanks": "Thank you. A moderator will contact you to verify.",
+    "placesTitle": "Your places",
+    "placesLead": "Keep hours and phone numbers current.",
+    "noPlaces": "No places linked to your account yet.",
+    "hidden": "Hidden",
+    "verifiedUntil": "Verified until {date}",
+    "openReports": "{n, plural, one {# open report} other {# open reports}}",
+    "save": "Save",
+    "saved": "Saved"
+  },
+  "campus": {
+    "title": "Campus alerts",
+    "lead": "Active alerts from members of your organisation who opted in.",
+    "scope": "You only see active alerts from members who chose to share with campus security. Every view and response is logged.",
+    "none": "No active alerts",
+    "noneBody": "This page refreshes every 5 seconds.",
+    "status": {
+      "active": "Active",
+      "acknowledged": "Seen by a contact"
+    },
+    "since": "since {time}",
+    "mapAria": "Map with {name}'s last location",
+    "fixAge": "Location {s} s old",
+    "accuracy": "about {m} m",
+    "directions": "Directions",
+    "noLocation": "No location received.",
+    "call": "Call {name}",
+    "ack": "We are responding"
+  },
+  "moderate": {
+    "title": "Moderation",
+    "lead": "Every decision needs a reason and is logged.",
+    "applications": "Place applications",
+    "reports": "Place reports",
+    "issues": "Issue reports",
+    "expiring": "Verifications expiring",
+    "empty": "Nothing waiting.",
+    "reason": "Reason",
+    "reasonHint": "At least 3 characters. Shown to the applicant for rejections.",
+    "method": "How you verified",
+    "methods": {
+      "phone": "Phone call",
+      "visit": "Visit",
+      "document": "Documents"
+    },
+    "actions": {
+      "approve_partner": "Approve as Partner",
+      "approve_verified": "Approve as Verified",
+      "approve_community": "Approve as suggestion",
+      "needs_info": "Ask for info",
+      "reject": "Reject",
+      "uphold": "Uphold (keep hidden)",
+      "dismiss": "Dismiss",
+      "approve": "Approve",
+      "reverify": "Re-verify",
+      "downgrade": "Downgrade",
+      "hide": "Hide"
+    },
+    "appKind": {
+      "partner": "Partner",
+      "community_suggestion": "Suggestion"
+    },
+    "offers": "Offers",
+    "commitmentYes": "Commitment accepted",
+    "commitmentNo": "No commitment",
+    "serious": "Serious",
+    "hiddenNow": "Hidden",
+    "viewPhoto": "View photo",
+    "photoAlt": "Photo attached to the issue report",
+    "expiresOn": "Expires {date}",
+    "failed": "Action failed.",
+    "err": {
+      "RAKSHA_REASON_REQUIRED": "A reason is required.",
+      "RAKSHA_METHOD_REQUIRED": "Choose how you verified it.",
+      "RAKSHA_NO_COMMITMENT": "The applicant did not accept the partner commitment.",
+      "RAKSHA_NOT_FOUND": "Already handled.",
+      "RAKSHA_BAD_ACTION": "Unknown action.",
+      "RAKSHA_FORBIDDEN": "You do not have permission."
+    }
+  },
+  "admin": {
+    "title": "Administration",
+    "lead": "Aggregates only. No personal data is shown here.",
+    "health": "Service health",
+    "refresh": "Refresh",
+    "stat": {
+      "users": "Users",
+      "drills": "Drills (30 days)",
+      "failed": "Failed deliveries (24 h)",
+      "stuck": "Stuck jobs",
+      "pending": "Pending moderation"
+    },
+    "stuckWarn": "Some notifications are waiting longer than 2 minutes. Check the dispatcher and cron jobs.",
+    "incidents30": "Alerts in the last 30 days",
+    "deliveries7": "Deliveries in the last 7 days",
+    "jobs": "Scheduled jobs",
+    "roles": "Roles",
+    "email": "User's email",
+    "role": "Role",
+    "roleName": {
+      "partner": "Partner",
+      "campus_officer": "Campus officer",
+      "moderator": "Moderator",
+      "admin": "Administrator"
+    },
+    "org": "Organisation",
+    "chooseOrg": "Choose an organisation",
+    "reason": "Reason",
+    "revoke": "Revoke instead of grant",
+    "grantBtn": "Grant role",
+    "revokeBtn": "Revoke role",
+    "roleDone": "Done. The change is logged.",
+    "failed": "Action failed.",
+    "roleErr": {
+      "no_such_user": "No user with that email.",
+      "unknown": "Action failed.",
+      "RAKSHA_SELF_GRANT": "You cannot change your own roles.",
+      "RAKSHA_ORG_REQUIRED": "Campus officers need an organisation.",
+      "RAKSHA_REASON_REQUIRED": "A reason is required.",
+      "RAKSHA_FORBIDDEN": "You do not have permission."
+    },
+    "orgs": "Organisations",
+    "orgName": "Name",
+    "orgKind": "Type",
+    "orgKinds": {
+      "campus": "Campus",
+      "ngo": "NGO",
+      "business": "Business"
+    },
+    "verifiedHow": "How you verified it",
+    "methods": {
+      "phone": "Phone call",
+      "visit": "Visit",
+      "document": "Documents"
+    },
+    "createOrg": "Create organisation",
+    "joinCodeTitle": "Join code",
+    "joinCodeOnce": "Shown only once. Share it with members through the organisation.",
+    "numbers": "Emergency numbers",
+    "numbersBody": "Check each number against its source regularly.",
+    "source": "source",
+    "markChecked": "Mark checked today"
+  },
+  "more": {
+    "title": "More",
+    "safety": "Safety",
+    "community": "Community",
+    "info": "Information",
+    "account": "Account",
+    "roles": "Your roles",
+    "items": {
+      "share": "Share live location",
+      "messages": "Quick message",
+      "readiness": "Readiness",
+      "history": "History",
+      "discreet": "Discreet screen",
+      "suggest": "Suggest a place",
+      "issue": "Report an infrastructure issue",
+      "partnerApply": "Become a safe place partner",
+      "emergency": "Emergency numbers",
+      "learn": "Learn",
+      "howItWorks": "How it works",
+      "privacy": "Privacy",
+      "about": "About",
+      "settings": "Settings",
+      "card": "Emergency card",
+      "partnerPlaces": "Your partner places",
+      "campus": "Campus alerts",
+      "moderate": "Moderation",
+      "admin": "Administration"
+    }
+  },
+  "discreet": {
+    "title": "Notes",
+    "call": "Call 112",
+    "noteLabel": "Note",
+    "placeholder": "Write a note…",
+    "sync": "Sync",
+    "syncHint": "Hold for 2 seconds.",
+    "statusSent": "Synced.",
+    "statusSeen": "Synced and confirmed.",
+    "statusDone": "Up to date.",
+    "exit": "Back"
+  },
+  "voice": {
+    "push": "Voice command",
+    "listening": "Listening… say a command",
+    "heard": "Heard",
+    "disclosure": "Your voice is processed by your browser's speech service, which may send audio to Google or Apple. RAKSHA never records audio.",
+    "unsupported": "Voice commands are not supported in this browser.",
+    "denied": "Microphone access is blocked.",
+    "error": "Voice recognition failed. Use the buttons instead.",
+    "notUnderstood": "Not understood. Try again or use the buttons.",
+    "ambiguous": "Did you mean:",
+    "choose": "Choose",
+    "noActive": "There is nothing to stop right now.",
+    "noPhone": "That contact has no saved number.",
+    "intent": {
+      "start_sos": "Start SOS",
+      "call_112": "Call 112",
+      "call_contact": "Call a contact",
+      "share_location": "Share my location",
+      "stop_sharing": "Stop sharing",
+      "i_am_safe": "I'm safe",
+      "find_help": "Find help nearby",
+      "start_journey": "Start a journey"
+    }
+  },
+  "map": {
+    "failed": "The map could not load. Use the list or the directions link instead."
+  }
+}

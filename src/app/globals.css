@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/noto-sans";
+@import "@fontsource-variable/noto-sans-kannada";
+@import "@fontsource-variable/noto-sans-devanagari";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* RAKSHA design tokens. Contrast measured 2026-12-07 (docs/SPEC.md §5).
+   Marigold is a FILL on light surfaces (Ink text on it: 8.24:1); never text or icons on Paper (1.87:1).
+   Alert red is reserved for SOS and active emergencies. */
+:root {
+  --ink: #1f1b3a;
+  --paper: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f1ece3;
+  --line: #d9d2c5;
+  --muted: #5b5670;
+  --marigold: #f2a93b;
+  --marigold-deep: #8a5a0b;
+  --teal: #146c63;
+  --teal-soft: #e3f1ef;
+  --alert: #c62828;
+  --alert-text: #c62828;
+  --alert-soft: #fbeaea;
+  --on-alert: #ffffff;
+  --on-ink: #faf7f2;
+  --focus: #1f1b3a;
+  --warn-soft: #fdf1dc;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --ink: #f3efe7;
+  --paper: #14122a;
+  --surface: #1d1a38;
+  --surface-2: #26224a;
+  --line: #3b3666;
+  --muted: #b9b4cc;
+  --marigold: #f2a93b;
+  --marigold-deep: #f2a93b;
+  --teal: #4fc3b3;
+  --teal-soft: #173a3a;
+  --alert: #c62828;
+  --alert-text: #ff6b5e;
+  --alert-soft: #3a1820;
+  --on-alert: #ffffff;
+  --on-ink: #14122a;
+  --focus: #f2a93b;
+  --warn-soft: #3a2f18;
+  color-scheme: dark;
+}
+
+/* Accessibility mode / high contrast (M6e) */
+[data-contrast="high"] {
+  --muted: var(--ink);
+  --line: var(--ink);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-marigold: var(--marigold);
+  --color-marigold-deep: var(--marigold-deep);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-alert: var(--alert);
+  --color-alert-text: var(--alert-text);
+  --color-alert-soft: var(--alert-soft);
+  --color-on-alert: var(--on-alert);
+  --color-on-ink: var(--on-ink);
+  --color-warn-soft: var(--warn-soft);
+  --font-display: "Bricolage Grotesque Variable", "Noto Sans Variable", system-ui, sans-serif;
+  --font-sans: "Noto Sans Variable", "Noto Sans Kannada Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  --radius-card: 12px;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-a11y="on"] { font-size: 112.5%; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+:lang(kn), :lang(hi) { line-height: 1.65; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+.wordmark { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.06em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) .motion-state { transition: all 200ms ease-out; }
+  html:not([data-motion="reduced"]) .pulse-ring { animation: ring 1.6s ease-out infinite; }
+}
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--alert) 45%, transparent); }
+  100% { box-shadow: 0 0 0 22px transparent; }
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Markdown articles */
+.prose-raksha h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+.prose-raksha p, .prose-raksha ul, .prose-raksha ol { margin: 0.75rem 0; }
+.prose-raksha ul { list-style: disc; padding-left: 1.25rem; }
+.prose-raksha ol { list-style: decimal; padding-left: 1.25rem; }
+.prose-raksha strong { font-weight: 700; }
+
+.maplibregl-map { font-family: var(--font-sans); }
