@@ -32,6 +32,7 @@ Class: WEB / NATIVE / EXTERNAL / DEMO. Status: **Live**, **Needs key**, **Demo**
 | Email alerts | EXTERNAL | Needs key | Needs SMTP/API key, usually a verified domain |
 | Automated SMS | EXTERNAL, NATIVE | Needs key, shipped **disabled** | India requires DLT registration of entity + templates |
 | User-sent SMS (`sms:` link) and share sheet | WEB | Live | She must press Send; never marked "sent" by RAKSHA |
+| Device-only mode (`/device`, no account, no server) | WEB | Live | Used when the copy has no server (GitHub Pages). Name and up to 5 contacts are stored in the browser. SOS: 5-second cancellable countdown, then her SMS app opens with the message and an OpenStreetMap link. Nothing is automatic, and there is no tracking page, journeys or places (D31) |
 | Live location tracking page (F2) | WEB | Live | Updates only while her screen is open |
 | Background / locked-screen location | NATIVE | Not available | Browser limit |
 | Escalation and retries (F5, M2) | WEB, EXTERNAL | Live | Server-side; free-plan pause risk (C11) |

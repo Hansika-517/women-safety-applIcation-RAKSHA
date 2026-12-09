@@ -37,7 +37,9 @@
     "howItWorks": "How it works",
     "emergency": "Emergency numbers",
     "learn": "Learn",
-    "about": "About"
+    "about": "About",
+    "useDevice": "Use SOS on this phone without an account",
+    "deviceSos": "Use SOS"
   },
   "footer": {
     "disclaimer": "RAKSHA alerts the people you choose. It does not contact the police or any emergency service. In an emergency, call 112.",
@@ -129,6 +131,10 @@
       "smsDevice": {
         "name": "Text from your own phone",
         "limit": "Opens your SMS app with a prefilled message. You press send."
+      },
+      "deviceMode": {
+        "name": "Device-only mode (no account)",
+        "limit": "Used when this copy has no server. Contacts are stored on the phone; SOS opens your SMS app and you press send."
       },
       "tracking": {
         "name": "Live location link",
@@ -370,7 +376,8 @@
     "sendFailed": "Could not send the code. Check the address and your connection.",
     "noBackend": "Sign-in is unavailable because this copy is not connected to its server.",
     "emergencyTitle": "In danger right now?",
-    "emergencyBody": "You do not need an account to call for help."
+    "emergencyBody": "You do not need an account to call for help.",
+    "useDevice": "Use SOS on this phone without an account"
   },
   "onboarding": {
     "title": "Set up RAKSHA",
@@ -1503,5 +1510,61 @@
     "demo": "Demo",
     "native": "Needs native app",
     "not_built": "Not built"
+  },
+  "device": {
+    "title": "RAKSHA on this phone",
+    "lead": "Use SOS without an account. Your name and contacts stay on this phone.",
+    "modeTitle": "Device-only mode",
+    "modeBody": "This copy of RAKSHA has no server. When you press SOS, RAKSHA opens your SMS app with a message and your location, and you press send. Nothing is sent automatically, and RAKSHA cannot tell whether a message arrived.",
+    "setupTitle": "Before you start",
+    "name": "Your name",
+    "nameHint": "Shown in the SOS message to your contacts.",
+    "adult": "I am 18 or older",
+    "start": "Continue",
+    "errName": "Enter your name.",
+    "errAdult": "RAKSHA is for adults aged 18 and over.",
+    "contactsTitle": "Trusted contacts",
+    "contactsLead": "Up to {max} people. Their numbers are stored only on this phone.",
+    "contactName": "Contact's name",
+    "contactPhone": "Mobile number",
+    "contactPhoneHint": "Indian mobile numbers can be written without +91.",
+    "add": "Add contact",
+    "remove": "Remove {name}",
+    "errPhone": "Enter a valid mobile number.",
+    "errDuplicate": "This number is already in your list.",
+    "errFull": "You can keep up to {max} contacts.",
+    "noContacts": "No contacts yet. SOS will still show Call 112 and let you share your location.",
+    "tellThem": "Tell each contact that you added them, so a message from you is expected.",
+    "countdownTitle": "Starting SOS",
+    "countdownBody": "Next, your SMS app opens with a message for your contacts.",
+    "activeTitle": "SOS is on",
+    "notSentYet": "Not sent yet. Press the button below, then press send in your SMS app.",
+    "sendAll": "Text all my contacts",
+    "sendOne": "Text {name}",
+    "callOne": "Call {name}",
+    "share": "Share my location",
+    "shareTitle": "SOS from {name}",
+    "locating": "Finding your location…",
+    "location": "Location found, accurate to about {m} m.",
+    "locationFound": "Location found.",
+    "locationAge": "Updated {s} s ago",
+    "locationDenied": "Location is blocked for this site. The message will be sent without it. You can allow it in the browser's site settings.",
+    "locationUnavailable": "Location is not available right now. The message will be sent without it.",
+    "keepOpen": "Keep this screen open: the browser stops location updates when the screen locks. To send a newer location, text your contacts again.",
+    "end": "I'm safe",
+    "endTitle": "End SOS?",
+    "endBody": "This closes the SOS on this phone. If you texted your contacts, tell them you are safe.",
+    "endConfirm": "End SOS",
+    "ended": "SOS ended. If you texted your contacts, tell them you are safe.",
+    "safeSms": "I'm safe now. (RAKSHA)",
+    "textSafe": "Text my contacts that I'm safe",
+    "historyTitle": "Recent SOS on this phone",
+    "historyItem": "{start} – {end}",
+    "historyOpen": "{start} – still open",
+    "eraseTitle": "Erase RAKSHA data on this phone",
+    "eraseBody": "Removes your name, contacts and SOS times from this browser.",
+    "erase": "Erase",
+    "fullAppTitle": "Want automatic alerts?",
+    "fullAppBody": "Automatic alerts, a live location page for contacts, journey check-ins and safe places need the RAKSHA server. This copy is not connected to one."
   }
 }

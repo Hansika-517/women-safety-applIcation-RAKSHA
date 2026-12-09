@@ -7,7 +7,7 @@ import { Lockup, LogoSymbol } from "@/components/brand/Logo";
 import { LANGS, useLang, type Lang } from "@/components/providers/I18n";
 import { useAuth } from "@/components/providers/Auth";
 import { useOnline } from "@/lib/hooks";
-import { Banner, DemoBanner, Loading } from "@/components/ui/basic";
+import { Banner, DemoBanner, LinkButton, Loading } from "@/components/ui/basic";
 import { Call112 } from "@/components/ui/sos";
 import { SosProvider, useSos } from "./SosController";
 import { SharingBanner } from "./SharingBanner";
@@ -41,7 +41,7 @@ function SkipLink() {
 
 export function PublicShell({ children }: { children: ReactNode }) {
   const t = useTranslations("nav");
-  const { session } = useAuth();
+  const { session, configured } = useAuth();
   return (
     <div className="flex min-h-dvh flex-col">
       <SkipLink />
@@ -51,7 +51,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
           <Link href="/" className="rounded-lg" aria-label={t("homeAria")}><Lockup size={36} /></Link>
           <div className="flex items-center gap-2">
             <LanguageSwitch compact />
-            <Link href={session ? "/home" : "/sign-in"} className="inline-flex min-h-12 items-center rounded-xl bg-ink px-4 font-semibold text-on-ink">{session ? t("openApp") : t("signIn")}</Link>
+            <Link href={!configured ? "/device" : session ? "/home" : "/sign-in"} className="inline-flex min-h-12 items-center rounded-xl bg-ink px-4 font-semibold text-on-ink">{!configured ? t("deviceSos") : session ? t("openApp") : t("signIn")}</Link>
           </div>
         </div>
         <nav aria-label={t("publicNav")} className="mx-auto max-w-5xl overflow-x-auto px-2 pb-2">
@@ -121,14 +121,19 @@ export function AppShell({ children, requireOnboarded = true }: { children: Reac
   const router = useRouter();
   const [checked, setChecked] = useState(false);
   useEffect(() => {
+    if (!configured) {
+      // No server (GitHub Pages build, D31): Home and the SOS shortcut go to device-only mode.
+      if (path.replace(/\/$/, "") === "/home") router.replace(`/device${window.location.search}`);
+      return;
+    }
     if (!ready) return;
     if (!session) { router.replace(`/sign-in?next=${encodeURIComponent(path)}`); return; }
     if (requireOnboarded && profile && !profile.onboarded_at && path === "/home") { router.replace("/onboarding"); return; }
     setChecked(true);
-  }, [ready, session, profile, requireOnboarded, router, path]);
+  }, [configured, ready, session, profile, requireOnboarded, router, path]);
 
   if (!configured) {
-    return <PublicShell><Banner tone="warn" title={t("backendMissingTitle")}>{t("backendMissingBody")}</Banner></PublicShell>;
+    return <PublicShell><div className="flex flex-col gap-4"><Banner tone="warn" title={t("backendMissingTitle")}>{t("backendMissingBody")}</Banner><Call112 /><LinkButton href="/device">{t("useDevice")}</LinkButton></div></PublicShell>;
   }
   const bare = path.startsWith("/discreet"); // brand-neutral screen: no RAKSHA name, logo or navigation
   if (!checked) {

@@ -3,7 +3,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { PublicShell } from "@/components/app/Shells";
-import { Banner, Button, PageHeader, PageTitle } from "@/components/ui/basic";
+import { Banner, Button, LinkButton, PageHeader, PageTitle } from "@/components/ui/basic";
 import { TextField } from "@/components/ui/forms";
 import { Call112 } from "@/components/ui/sos";
 import { supabase } from "@/lib/supabase";
@@ -46,7 +46,7 @@ function SignInInner() {
       <PageTitle title={t("title")} />
       <PageHeader title={t("title")} lead={t("lead")} />
       <Banner tone="alert" title={t("emergencyTitle")}>{t("emergencyBody")}<div className="mt-2"><Call112 /></div></Banner>
-      {!backendConfigured() ? <Banner tone="warn">{t("noBackend")}</Banner> : stage === "email" ? (
+      {!backendConfigured() ? <><Banner tone="warn">{t("noBackend")}</Banner><LinkButton href="/device">{t("useDevice")}</LinkButton></> : stage === "email" ? (
         <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); sendCode(); }}>
           <TextField label={t("email")} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           <Button type="submit" disabled={busy || !email.includes("@")}>{t("sendCode")}</Button>

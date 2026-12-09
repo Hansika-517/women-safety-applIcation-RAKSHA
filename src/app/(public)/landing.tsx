@@ -6,6 +6,7 @@ import { Lockup } from "@/components/brand/Logo";
 import { Banner, Card, LinkButton } from "@/components/ui/basic";
 import { StatusPath } from "@/components/ui/status";
 import { Call112 } from "@/components/ui/sos";
+import { backendConfigured } from "@/lib/env";
 
 /** Interactive DEMO of what an alert looks like. Runs entirely in the page on made-up data; sends nothing. */
 function LandingDemo() {
@@ -47,7 +48,7 @@ export default function Landing() {
           <h1 className="mt-6 font-display text-[2.25rem] font-semibold leading-tight">{t("headline")}</h1>
           <p className="mt-3 max-w-prose text-lg">{t("lead")}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <LinkButton href="/sign-in">{t("getStarted")}</LinkButton>
+            <LinkButton href={backendConfigured() ? "/sign-in" : "/device"}>{t("getStarted")}</LinkButton>
             <LinkButton href="/how-it-works" variant="secondary">{t("howItWorks")}</LinkButton>
           </div>
           <div className="mt-6"><Banner tone="warn" title={t("supplementTitle")}>{t("supplementBody")} <Call112 compact className="ml-1 !min-h-10 !py-1" /></Banner></div>

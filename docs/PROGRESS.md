@@ -39,7 +39,14 @@ A static copy without a server is published to GitHub Pages (D30). It was checke
 - Sign-in shows "not connected to its server".
 - The tracking page shows Call 112 and sends no requests.
 
-The full app still needs the hosted Supabase and Vercel steps in the README.
+Device-only mode (D31) was checked in Chromium at 360 px against the static build:
+- Setup; adding a contact, with the number normalised to +91; the countdown; the SOS screen.
+- The `sms:` link carries the message and the location link, and "Call Meera" links to `tel:`.
+- The SOS stays open after a reload. "I'm safe" ends it, and a cancelled countdown records nothing.
+- The `/home?sos=1` shortcut redirects to the countdown.
+- axe found no violations on the main and SOS screens.
+
+Unit tests: `tests/unit/device.test.ts`. The full app still needs the hosted Supabase and Vercel steps in the README.
 
 ## Features
 | Feature | Status | Class | Tests | Known limits |

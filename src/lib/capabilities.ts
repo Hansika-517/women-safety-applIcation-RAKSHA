@@ -11,6 +11,7 @@ export const CAPABILITIES: Capability[] = [
   { id: "email", cls: ["EXTERNAL"], status: "needs_key" },
   { id: "smsAuto", cls: ["EXTERNAL", "NATIVE"], status: "not_built" },
   { id: "smsDevice", cls: ["WEB"], status: "live" },
+  { id: "deviceMode", cls: ["WEB"], status: "live" },
   { id: "tracking", cls: ["WEB"], status: "live" },
   { id: "background", cls: ["NATIVE"], status: "native" },
   { id: "escalation", cls: ["WEB", "EXTERNAL"], status: "live" },

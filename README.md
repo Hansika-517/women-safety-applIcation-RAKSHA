@@ -93,7 +93,12 @@ select value from private.app_secrets where key = 'dispatch_secret';   -- put th
 
 **https://hansika-517.github.io/women-safety-applIcation-RAKSHA/**
 
-This copy has **no server** (D30). The public pages all work: landing, how it works, emergency numbers with Call 112, guides, about, privacy, terms and the style guide. Sign-in, SOS alerts, contacts, journeys and places need the Supabase backend, and on this copy they say so plainly. Every push to `main` rebuilds it with `.github/workflows/pages.yml`, which publishes to the `gh-pages` branch. To build it yourself:
+This copy has **no server** (D30). It runs in **device-only mode** (D31):
+- **Sign-in:** there are no accounts. "Get started" opens /device, where she enters her name and up to 5 trusted contacts. They are stored only in her browser.
+- **SOS:** a cancellable 5-second countdown, then Call 112, "Text all my contacts" and per-contact text and call buttons. Her SMS app opens with the message and her location link, and **she presses send**. RAKSHA marks nothing as sent.
+- **Not available:** automatic alerts, the live tracking page, journeys, places and the rest of the signed-in app. These need the Supabase backend, and those screens say so.
+
+The public pages all work: how it works, emergency numbers, guides, about, privacy and terms. Every push to `main` rebuilds it with `.github/workflows/pages.yml`, which publishes to the `gh-pages` branch. To build it yourself:
 
 ```bash
 NEXT_PUBLIC_BASE_PATH=/women-safety-applIcation-RAKSHA npm run build:pages   # static site in out/
