@@ -13,7 +13,8 @@ function files(dir) {
 export function collectKeys(root = "src") {
   const stat = new Set(), dyn = new Set();
   for (const file of files(root)) {
-    const src = readFileSync(file, "utf8");
+    // Each top-level function gets its own translator variables (two functions may both call one "t").
+    for (const src of readFileSync(file, "utf8").split(/\n(?=(?:export\s+)?(?:default\s+)?function\s)/)) {
     const vars = new Map();
     for (const m of src.matchAll(/(?:const|let)\s+(\w+)\s*=\s*(?:useTranslations|await getTranslations)\(\s*"([\w.]+)"\s*\)/g)) vars.set(m[1], m[2]);
     for (const [v, ns] of vars) {
@@ -25,6 +26,7 @@ export function collectKeys(root = "src") {
           if (!m[2].includes("${")) stat.add(`${ns}.${m[2]}`); else dyn.add(`${ns}.${pre}*`);
         }
       }
+    }
     }
   }
   return { stat: [...stat].sort(), dyn: [...dyn].sort() };

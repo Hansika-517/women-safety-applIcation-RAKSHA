@@ -228,6 +228,7 @@ function Setup({ data, onDone }: { data: DeviceData; onDone: (d: DeviceData) => 
         <p className="mt-1 text-muted">{t("lead")}</p>
       </div>
       <p className="rounded-2xl border border-line bg-surface p-4 text-sm">{t("modeBody")}</p>
+      <p className="rounded-2xl border-2 border-marigold bg-warn-soft p-4 text-sm"><strong>{t("notPoliceTitle")}</strong> {t("notPoliceBody")}</p>
       <form className="flex flex-col gap-3" onSubmit={(e) => {
         e.preventDefault();
         const r = setupDevice(data, name, adult);

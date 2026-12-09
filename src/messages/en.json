@@ -12,7 +12,11 @@
     "forbiddenBody": "This page is only for people with a specific role. An administrator grants roles.",
     "goHome": "Go to the start page",
     "notFoundTitle": "Page not found",
-    "notFoundBody": "This link does not lead anywhere. If you need help now, call 112."
+    "notFoundBody": "This link does not lead anywhere. If you need help now, call 112.",
+    "close": "Close",
+    "language": "Language",
+    "offline": "You are offline. Call 112 and the emergency numbers still work. Alerts will be sent when you reconnect.",
+    "skip": "Skip to content"
   },
   "nav": {
     "appNav": "Main",
@@ -1647,7 +1651,7 @@
       "battery": "Battery",
       "gpsReady": "Ready",
       "gpsBlocked": "Blocked",
-      "gpsAsk": "Asks on SOS",
+      "gpsAsk": "On SOS",
       "gpsUnknown": "On SOS",
       "online": "Online",
       "offline": "Offline",
@@ -1768,6 +1772,8 @@
       "erase": "Erase data on this phone",
       "eraseTitle": "Erase RAKSHA data on this phone?",
       "eraseBody": "Removes your name, contacts, settings and SOS times from this browser."
-    }
+    },
+    "notPoliceTitle": "RAKSHA supplements emergency services.",
+    "notPoliceBody": "It never contacts the police for you. If you are in danger, call 112."
   }
 }

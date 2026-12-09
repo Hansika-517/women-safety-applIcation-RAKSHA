@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Lockup } from "@/components/brand/Logo";
@@ -10,7 +11,7 @@ import { backendConfigured } from "@/lib/env";
 
 /** Interactive DEMO of what an alert looks like. Runs entirely in the page on made-up data; sends nothing. */
 function LandingDemo() {
-  const t = useTranslations("landing.demo");
+  const t = useTranslations("landing");
   const td = useTranslations("delivery");
   const [step, setStep] = useState(-1);
   useEffect(() => {
@@ -40,6 +41,11 @@ function LandingDemo() {
 
 export default function Landing() {
   const t = useTranslations("landing");
+  const router = useRouter();
+  const noServer = !backendConfigured();
+  // Without a server (GitHub Pages build, D31) the site opens straight into the app on this phone.
+  useEffect(() => { if (noServer) router.replace("/device"); }, [noServer, router]);
+  if (noServer) return <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4"><Lockup size={44} /><Call112 /></div>;
   return (
     <div className="flex flex-col gap-10">
       <section className="grid items-center gap-8 md:grid-cols-[1.2fr_1fr]">
