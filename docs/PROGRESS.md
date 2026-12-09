@@ -32,6 +32,15 @@ Next steps for the team:
 | Lint | `npm run lint` | 0 errors, 18 warnings (`set-state-in-effect`: effects that read browser-only state on mount) |
 | Build | `npm run build` | 38 routes |
 
+## Public preview (2026-12-09)
+
+A static copy without a server is published to GitHub Pages (D30). It was checked in Chromium at 360 px against the exported files, served under the repository path:
+- Public pages, the emergency page (Call 112), the four guides and /sign-in render with no console errors.
+- Sign-in shows "not connected to its server".
+- The tracking page shows Call 112 and sends no requests.
+
+The full app still needs the hosted Supabase and Vercel steps in the README.
+
 ## Features
 | Feature | Status | Class | Tests | Known limits |
 |---|---|---|---|---|

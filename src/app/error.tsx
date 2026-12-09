@@ -2,6 +2,7 @@
 import { useTranslations } from "next-intl";
 import { Call112 } from "@/components/ui/sos";
 import { Button } from "@/components/ui/basic";
+import { withBase } from "@/lib/base-path";
 
 export default function Error({ reset }: { error: Error; reset: () => void }) {
   const t = useTranslations("common");
@@ -11,7 +12,7 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
       <p>{t("errorBody")}</p>
       <Button onClick={reset}>{t("retry")}</Button>
       <Call112 />
-      <a href="/emergency" className="inline-flex min-h-12 items-center font-semibold underline">{t("emergencyNumbers")}</a>
+      <a href={withBase("/emergency")} className="inline-flex min-h-12 items-center font-semibold underline">{t("emergencyNumbers")}</a>
     </main>
   );
 }

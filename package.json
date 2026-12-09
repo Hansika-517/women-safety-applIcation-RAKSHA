@@ -13,7 +13,8 @@
     "e2e": "playwright test",
     "seed": "supabase db reset",
     "icons": "node scripts/make-icons.mjs",
-    "i18n:keys": "node scripts/i18n-keys.mjs"
+    "i18n:keys": "node scripts/i18n-keys.mjs",
+    "build:pages": "STATIC_EXPORT=1 next build && node -e \"require('fs').writeFileSync('out/.nojekyll','')\""
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",

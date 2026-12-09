@@ -89,6 +89,18 @@ select value from private.app_secrets where key = 'dispatch_secret';   -- put th
 | `node scripts/vapid.mjs` | Generate Web Push keys |
 | `node scripts/import-osm.mjs <bbox>` | Import police, hospitals and pharmacies from OpenStreetMap |
 
+## Public preview (GitHub Pages)
+
+**https://hansika-517.github.io/women-safety-applIcation-RAKSHA/**
+
+This copy has **no server** (D30). The public pages all work: landing, how it works, emergency numbers with Call 112, guides, about, privacy, terms and the style guide. Sign-in, SOS alerts, contacts, journeys and places need the Supabase backend, and on this copy they say so plainly. Every push to `main` rebuilds it with `.github/workflows/pages.yml`, which publishes to the `gh-pages` branch. To build it yourself:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/women-safety-applIcation-RAKSHA npm run build:pages   # static site in out/
+```
+
+For the full app, follow the steps below.
+
 ## Deploy (free tiers)
 
 You need a Supabase project and a Vercel account. Choose the Supabase region **Mumbai (ap-south-1)**.

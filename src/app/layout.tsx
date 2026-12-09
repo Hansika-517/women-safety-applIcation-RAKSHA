@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
+import { withBase } from "@/lib/base-path";
 
 export const metadata: Metadata = {
   title: { default: "RAKSHA · Safety. Support. Solidarity.", template: "%s · RAKSHA" },
   description: "RAKSHA is a community-powered safety app: one-tap SOS to the people you trust, live location they can open without an app, journey check-ins and verified safe places. It supplements emergency services and never replaces them.",
   applicationName: "RAKSHA",
-  manifest: "/manifest.webmanifest",
+  manifest: withBase("/manifest.webmanifest"),
   icons: {
-    icon: [{ url: "/icons/favicon.svg", type: "image/svg+xml" }, { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+    icon: [{ url: withBase("/icons/favicon.svg"), type: "image/svg+xml" }, { url: withBase("/icons/icon-192.png"), sizes: "192x192", type: "image/png" }],
+    apple: [{ url: withBase("/icons/apple-touch-icon.png"), sizes: "180x180" }],
   },
   appleWebApp: { capable: true, title: "RAKSHA", statusBarStyle: "default" },
   formatDetection: { telephone: false },

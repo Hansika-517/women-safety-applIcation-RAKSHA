@@ -25,9 +25,15 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
 ];
 
+// D30: STATIC_EXPORT=1 builds a static copy for GitHub Pages (served at /<repository-name>/).
+// Static hosting cannot send the security headers below; that copy has no backend and holds no personal data.
+const staticExport = process.env.STATIC_EXPORT === "1";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const nextConfig: NextConfig = {
   // D18: Cache Components disabled. RAKSHA pages are client-rendered app shells so they work offline.
   cacheComponents: false,
+  ...(staticExport ? { output: "export" as const, basePath, trailingSlash: true, images: { unoptimized: true } } : {}),
   turbopack: {
     rules: {
       "*.css": {
@@ -37,6 +43,7 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
+    if (staticExport) return [];
     return [
       { source: "/:path*", headers: securityHeaders },
       // Token-gated pages: never cached, never indexed, never leak the token in a Referer.
@@ -46,5 +53,6 @@ const nextConfig: NextConfig = {
     ];
   },
 };
+
 
 export default nextConfig;

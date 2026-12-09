@@ -6,7 +6,12 @@
  */
 const VERSION = "raksha-v1";
 const DEV = new URL(self.location.href).searchParams.has("dev");
-const PRECACHE = ["/emergency", "/offline.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/favicon.svg"];
+// Path prefix when served from a sub-folder (GitHub Pages build, D30); empty on a normal deployment.
+const BASE = new URL(self.location.href).pathname.replace(/\/sw\.js$/, "");
+const P = (path) => BASE + path;
+// The static (GitHub Pages) build serves pages as folder/index.html, so page URLs end in "/".
+const PAGE = (path) => P(path) + (BASE ? "/" : "");
+const PRECACHE = [PAGE("/emergency"), ...["/offline.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/favicon.svg"].map(P)];
 const NEVER = [/^\/t\//, /^\/invite\//, /^\/api\//, /^\/auth\//, /^\/sign-in/];
 
 self.addEventListener("install", (e) => {
@@ -28,9 +33,10 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Supabase, map tiles: never cached here
-  if (NEVER.some((r) => r.test(url.pathname))) return;
+  const path = url.pathname.startsWith(BASE) ? url.pathname.slice(BASE.length) : url.pathname;
+  if (NEVER.some((r) => r.test(path))) return;
 
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || /\.(woff2?|css)$/.test(url.pathname)) {
+  if (path.startsWith("/_next/static/") || path.startsWith("/icons/") || /\.(woff2?|css)$/.test(url.pathname)) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
       return res;
@@ -46,7 +52,7 @@ self.addEventListener("fetch", (e) => {
         }
         return res;
       } catch {
-        return (await caches.match(req)) || (await caches.match("/emergency")) || (await caches.match("/offline.html")) ||
+        return (await caches.match(req)) || (await caches.match(PAGE("/emergency"))) || (await caches.match(P("/offline.html"))) ||
           new Response("Offline. In an emergency call 112.", { headers: { "content-type": "text/plain; charset=utf-8" } });
       }
     })());
@@ -61,10 +67,10 @@ self.addEventListener("push", (e) => {
     tag: d.tag || "raksha",
     renotify: true,
     requireInteraction: !!d.urgent,
-    icon: "/icons/icon-192.png",
-    badge: "/icons/badge-96.png",
+    icon: P("/icons/icon-192.png"),
+    badge: P("/icons/badge-96.png"),
     vibrate: d.urgent ? [300, 100, 300, 100, 300] : undefined,
-    data: { url: d.url || "/" },
+    data: { url: d.url || P("/") },
   });
   // Delivery receipt: the push reached this device. Signed per notification so it cannot be forged.
   const receipt = d.receipt && d.nid && d.sig
@@ -79,7 +85,7 @@ self.addEventListener("push", (e) => {
 
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
-  const target = (e.notification.data && e.notification.data.url) || "/";
+  const target = (e.notification.data && e.notification.data.url) || P("/");
   e.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const c of all) if (c.url === target && "focus" in c) return c.focus();
