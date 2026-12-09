@@ -55,6 +55,7 @@ The device app (D32) was also checked in Chromium against the static build:
 - starting a journey
 - axe: no violations on Home, Contacts, Settings, the SOS screen, the incoming call and the in-call screen
 - no horizontal scrolling at 320 and 768 px; desktop layout uses a side rail
+- D35 fixes (browser-checked on the static build): adding a contact from inside an active SOS; "I'm safe" ends the SOS; the fake call makes no speech-synthesis calls; Home and Settings render fully in Kannada and Hindi with no English left on Home
 Unit tests: `tests/unit/device.test.ts`. The full app still needs the hosted Supabase and Vercel steps in the README.
 
 ## Features

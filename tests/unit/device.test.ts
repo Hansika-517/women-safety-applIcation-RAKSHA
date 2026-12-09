@@ -80,3 +80,16 @@ describe("device-only mode (D31)", () => {
     expect(startSos(d, now, "caution").sos[0].level).toBe("caution");
   });
 });
+
+describe("calling a contact by voice", () => {
+  const people = [{ id: "1", name: "Meera Sharma", phone: "+919876543210" }, { id: "2", name: "Amma", phone: "+919000000001" }];
+  it("finds a contact from a loose transcript", async () => {
+    const { findContactInSpeech } = await import("@/lib/device");
+    expect(findContactInSpeech("call Meera", people)?.id).toBe("1");
+    expect(findContactInSpeech("please call mira", people)?.id).toBe("1");
+    expect(findContactInSpeech("Call amma now", people)?.id).toBe("2");
+    expect(findContactInSpeech("Amma ko call karo", people)?.id).toBe("2");
+    expect(findContactInSpeech("meera", people)).toBeNull();
+    expect(findContactInSpeech("call 112", people)).toBeNull();
+  });
+});

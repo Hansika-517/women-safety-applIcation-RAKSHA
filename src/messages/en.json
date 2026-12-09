@@ -1606,7 +1606,6 @@
       "cancelled": "SOS cancelled.",
       "ended": "SOS ended."
     },
-    "addContacts": "Add contacts",
     "smsOpened": "Your SMS app opened. Press send there. RAKSHA cannot tell whether it was delivered.",
     "quickAria": "Quick actions",
     "shareLocation": "Share location",
@@ -1620,7 +1619,7 @@
       "inS": "In {s} s",
       "pending": "Incoming call in {s} s",
       "cancel": "Cancel",
-      "body": "A realistic incoming call to help you leave an uncomfortable situation. It rings, and after you answer a caller voice talks to you. No real call is made.",
+      "body": "A realistic incoming call to help you leave an uncomfortable situation. It rings, and after you answer you hear the caller voice you recorded. No real call is made.",
       "caller": "Caller name",
       "when": "Ring",
       "note": "Turn up your volume. In the call, the red 112 button places a real emergency call."
@@ -1692,7 +1691,9 @@
       "safeDone": "Okay. SOS ended.",
       "notHere": "That works in the full app, which needs the server.",
       "hint": "Say “send SOS”, “call 112”, “share my location”, “call <name>” or “I'm safe”.",
-      "hintSafeWord": "Saying your safe word “{word}” starts an SOS at once."
+      "hintSafeWord": "Saying your safe word “{word}” starts an SOS at once.",
+      "tapToCall": "Tap the button to call {name}.",
+      "callName": "Call {name}"
     },
     "circleTitle": "Trusted Circle",
     "circleLead": "Up to {max} people who receive your alerts.",
@@ -1713,7 +1714,7 @@
     "settings": {
       "title": "Settings",
       "language": "Language",
-      "langReview": "Kannada and Hindi text is pending review by native speakers. Some new screens are still in English.",
+      "langReview": "Kannada and Hindi text is pending review by native speakers.",
       "triggers": "SOS triggers",
       "countdown": "Cancellation countdown",
       "countdownHint": "Unsafe and Caution wait this long so you can cancel. Danger starts at once.",
@@ -1774,7 +1775,22 @@
       "eraseBody": "Removes your name, contacts, settings and SOS times from this browser."
     },
     "notPoliceTitle": "RAKSHA supplements emergency services.",
-    "notPoliceBody": "It never contacts the police for you. If you are in danger, call 112."
+    "notPoliceBody": "It never contacts the police for you. If you are in danger, call 112.",
+    "noContactsSos": "No contacts yet. Add one now to text them.",
+    "rec": {
+      "title": "Caller voice",
+      "hint": "Record a real voice once: ask someone you trust to talk as if they are calling you (\"Where are you? I'm coming to pick you up…\"), up to {s} s. It plays when you answer the fake call and stays on this phone.",
+      "record": "Record caller voice",
+      "again": "Record again",
+      "stop": "Stop ({s} s)",
+      "play": "Play",
+      "delete": "Delete",
+      "recording": "Recording… speak now.",
+      "saved": "A caller voice is saved on this phone.",
+      "none": "No caller voice yet: the call stays quiet after you answer.",
+      "error": "The microphone could not be used. Allow it in the browser's site settings.",
+      "unsupported": "This browser cannot record audio, so the fake call stays quiet after you answer."
+    }
   },
   "theme": {
     "toLight": "Switch to light theme",

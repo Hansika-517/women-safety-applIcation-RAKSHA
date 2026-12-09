@@ -9,6 +9,7 @@ import { ConfirmDialog } from "@/components/ui/dialogs";
 import { LANGS, useLang } from "@/components/providers/I18n";
 import { useDevice } from "@/components/device/DeviceApp";
 import { Icon } from "@/components/device/Icon";
+import { VoiceRecorder } from "@/components/device/VoiceRecorder";
 import { withBase } from "@/lib/base-path";
 import { getThemeChoice, onThemeChange, setThemeChoice, type ThemeChoice } from "@/lib/theme";
 import { canPromptInstall, isInstalled, onInstallChange, promptInstall } from "@/lib/install";
@@ -137,6 +138,7 @@ export default function SettingsPage() {
           <div className="flex-1"><TextField label={t("yourName")} value={name} maxLength={60} onChange={(e) => setName(e.target.value)} /></div>
           <Button type="submit" variant="secondary" className="min-h-[3.25rem]">{t("save")}</Button>
         </form>
+        <div className="mt-3"><VoiceRecorder /></div>
         <div className="mt-3"><TextField label={t("caller")} hint={t("callerHint")} defaultValue={s.callerName} maxLength={30} onBlur={(e) => set({ callerName: e.target.value })} /></div>
       </Section>
 

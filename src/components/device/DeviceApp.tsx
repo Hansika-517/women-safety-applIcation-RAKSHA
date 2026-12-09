@@ -17,8 +17,8 @@ import { getFix, keepAwake, watch, type GeoError } from "@/lib/location";
 import { smsHref, telHref } from "@/lib/contacts";
 import { matchIntent, SPEECH_LANG } from "@/lib/voice";
 import {
-  activeSos, countdownFor, endJourney, endSos, extendJourney, hasSafeWord, loadDevice, saveDevice, setupDevice, startSos,
-  type DeviceData, type Level,
+  activeSos, addDeviceContact, countdownFor, findContactInSpeech, endJourney, endSos, extendJourney, hasSafeWord, loadDevice, saveDevice, setupDevice, startSos,
+  type DeviceContact, type DeviceData, type Level,
 } from "@/lib/device";
 import "@/lib/install";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
@@ -311,7 +311,7 @@ function ActiveSos() {
         <a href="tel:112" className="flex min-h-16 items-center justify-center gap-2 rounded-2xl border-2 border-alert bg-surface text-xl font-bold text-alert-text"><Icon name="phone" />{t("call112")}</a>
         {numbers.length > 0 ? (
           <a href={smsHref(numbers, body)} onClick={() => setOpened(true)} className="flex min-h-16 items-center justify-center gap-2 rounded-2xl bg-ink px-4 text-center text-lg font-semibold text-on-ink"><Icon name="message" />{t("sendAll")}</a>
-        ) : <p className="rounded-2xl border border-line bg-surface p-4">{t("noContacts")} <Link href="/device/contacts" className="font-semibold underline">{t("addContacts")}</Link></p>}
+        ) : <QuickAddContact />}
         {opened && <p role="status" className="text-sm">{t("smsOpened")}</p>}
         <p role="status" className="rounded-2xl bg-surface-2 p-3 text-sm">
           <Icon name="gps" className="mr-1 inline h-4 w-4 align-[-2px]" />
@@ -339,6 +339,29 @@ function ActiveSos() {
       </div>
       <ConfirmDialog open={confirm} onOpenChange={setConfirm} title={t("endTitle")} body={t("endBody")} confirmLabel={t("endConfirm")} tone="safe" onConfirm={end} />
     </div>
+  );
+}
+
+/** Add a contact without leaving the SOS screen (the SOS stays on top of every page). */
+function QuickAddContact() {
+  const t = useTranslations("device");
+  const { data, update } = useDevice();
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [err, setErr] = useState<string | null>(null);
+  return (
+    <form className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4" onSubmit={(e) => {
+      e.preventDefault();
+      const r = addDeviceContact(data, name, phone, typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now()));
+      if (typeof r === "string") { setErr(r === "name" ? t("errContactName") : r === "phone" ? t("errPhone") : r === "duplicate" ? t("errDuplicate") : t("errFull", { max: "5" })); return; }
+      update(() => r);
+    }}>
+      <p className="font-semibold">{t("noContactsSos")}</p>
+      <TextField label={t("contactName")} value={name} maxLength={60} onChange={(e) => setName(e.target.value)} />
+      <TextField label={t("contactPhone")} type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+      {err && <p role="alert" className="text-sm text-alert-text">{err}</p>}
+      <Button type="submit" variant="secondary">{t("add")}</Button>
+    </form>
   );
 }
 
@@ -384,6 +407,7 @@ function VoiceSheet({ onClose }: { onClose: () => void }) {
   const [heard, setHeard] = useState("");
   const [state, setState] = useState<"listening" | "done" | "unsupported" | "blocked">("listening");
   const [result, setResult] = useState<string | null>(null);
+  const [callTarget, setCallTarget] = useState<DeviceContact | null>(null);
   const rec = useRef<Rec | null>(null);
 
   useEffect(() => {
@@ -399,14 +423,22 @@ function VoiceSheet({ onClose }: { onClose: () => void }) {
       const last = e.results[e.results.length - 1]!;
       if (!last.isFinal) return;
       setState("done");
+      const person = findContactInSpeech(said, data.contacts);
+      if (person) {
+        // Phones only place a call from a tap: show a big call button and try to open the dialler too.
+        setCallTarget(person);
+        setResult(tv("tapToCall", { name: person.name }));
+        try { window.location.href = telHref(person.phone); } catch { /* blocked: the button remains */ }
+        return;
+      }
       const m = matchIntent(said, lang, data.contacts.map((c) => c.name));
       if (m.kind !== "match") { setResult(tv("notUnderstood")); return; }
       const { intent, contact } = m.match;
       if (intent === "start_sos") { onClose(); trigger(data.settings.level, "voice"); }
-      else if (intent === "call_112") window.location.href = "tel:112";
+      else if (intent === "call_112") { setCallTarget({ id: "112", name: "112", phone: "112" }); setResult(tv("tapToCall", { name: "112" })); try { window.location.href = "tel:112"; } catch { /* button remains */ } }
       else if (intent === "call_contact") {
         const c = data.contacts.find((x) => x.name.toLowerCase() === contact?.toLowerCase());
-        if (c) window.location.href = telHref(c.phone); else setResult(tv("noSuchContact"));
+        if (c) { setCallTarget(c); setResult(tv("tapToCall", { name: c.name })); } else setResult(tv("noSuchContact"));
       } else if (intent === "share_location") { void shareLocation(); onClose(); }
       else if (intent === "i_am_safe") { update((d) => endSos(d, new Date())); setResult(tv("safeDone")); }
       else if (intent === "find_help") window.location.href = document.baseURI.replace(/device\/?.*$/, "emergency/");
@@ -435,6 +467,11 @@ function VoiceSheet({ onClose }: { onClose: () => void }) {
           {state === "listening" ? tv("listening") : state === "unsupported" ? tv("unsupported") : state === "blocked" ? tv("blocked") : result ?? tv("stopped")}
         </p>
         {heard && <p className="mt-2 text-center text-muted">“{heard}”</p>}
+        {callTarget && (
+          <a href={telHref(callTarget.phone)} className="mt-4 flex min-h-16 items-center justify-center gap-2 rounded-2xl bg-teal text-lg font-bold text-white dark:text-paper">
+            <Icon name="phone" />{tv("callName", { name: callTarget.name })}
+          </a>
+        )}
         <p className="mt-4 text-sm text-muted">{data.settings.safeWord ? tv("hintSafeWord", { word: data.settings.safeWord }) : tv("hint")}</p>
       </div>
     </div>

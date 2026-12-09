@@ -1,24 +1,16 @@
 "use client";
-// Fake incoming call (D32): a realistic phone-call screen she can use to leave an uncomfortable situation.
-// Everything happens on this phone: a synthesised ringtone and vibration, then a caller voice spoken by the
-// browser's speech engine with natural pauses, a running call timer and working in-call controls. Nothing is
+// Fake incoming call (D32, D35): a realistic phone-call screen she can use to leave an uncomfortable situation.
+// Everything happens on this phone: a synthesised ringtone and vibration, then the caller voice she recorded
+// herself (a real person, no synthetic speech), a running call timer and working in-call controls. Nothing is
 // dialled and no one is contacted. The 112 button in the call places a real emergency call.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Icon, type IconName } from "./Icon";
+import { getCallerVoice } from "@/lib/caller-voice";
 
 type Phase = "ringing" | "active" | "ended";
 
-const SCRIPT: { say: string; gap: number }[] = [
-  { say: "Hello? Haan, hi! Can you hear me?", gap: 4200 },
-  { say: "Where are you right now?", gap: 6500 },
-  { say: "Okay, okay. I'm very close, I can see the main road from here.", gap: 7000 },
-  { say: "Stay on the phone with me, alright? Don't cut the call.", gap: 6500 },
-  { say: "I'm just parking now. Two minutes, I'm coming.", gap: 8000 },
-  { say: "Can you see my car? I'm near the gate.", gap: 7500 },
-  { say: "Keep walking towards me. I can see you now.", gap: 9000 },
-  { say: "Are you still there? Good. I'm right here.", gap: 9000 },
-];
+
 
 function initials(name: string) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("") || "?";
@@ -85,12 +77,6 @@ function useAudio() {
   return useMemo(() => ({ startRing, stopRing, dtmf, startLine, stopAll }), [startRing, stopRing, dtmf, startLine, stopAll]);
 }
 
-function pickVoice(): SpeechSynthesisVoice | undefined {
-  const vs = window.speechSynthesis?.getVoices() ?? [];
-  const female = /female|zira|samantha|veena|heera|kalpana|google uk english female|moira|tessa|karen/i;
-  return vs.find((v) => v.lang === "en-IN" && female.test(v.name)) ?? vs.find((v) => v.lang === "en-IN")
-    ?? vs.find((v) => v.lang.startsWith("en") && female.test(v.name)) ?? vs.find((v) => v.lang.startsWith("en"));
-}
 
 export function FakeCall({ caller, onClose }: { caller: string; onClose: () => void }) {
   const t = useTranslations("device.call");
@@ -103,10 +89,22 @@ export function FakeCall({ caller, onClose }: { caller: string; onClose: () => v
   const [digits, setDigits] = useState("");
   const [toast, setToast] = useState<string | null>(null);
   const audio = useAudio();
-  const line = useRef(0);
-  const talk = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const voice = useRef<HTMLAudioElement | null>(null);
+  const voiceUrl = useRef<string | null>(null);
   const speakerRef = useRef(speaker);
-  useEffect(() => { speakerRef.current = speaker; }, [speaker]);
+  useEffect(() => { speakerRef.current = speaker; if (voice.current) voice.current.volume = speaker ? 1 : 0.6; }, [speaker]);
+  // Load her recorded caller voice, if any, while the phone rings.
+  useEffect(() => {
+    let gone = false;
+    getCallerVoice().then((b) => {
+      if (gone || !b) return;
+      voiceUrl.current = URL.createObjectURL(b);
+      const a = new Audio(voiceUrl.current);
+      a.preload = "auto"; a.volume = 0.6;
+      voice.current = a;
+    });
+    return () => { gone = true; voice.current?.pause(); if (voiceUrl.current) URL.revokeObjectURL(voiceUrl.current); };
+  }, []);
   const acceptRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => { audio.startRing(); acceptRef.current?.focus(); return audio.stopRing; }, [audio]);
@@ -122,31 +120,20 @@ export function FakeCall({ caller, onClose }: { caller: string; onClose: () => v
     return () => clearInterval(id);
   }, [phase]);
 
+  const talk = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stopTalking = useCallback(() => {
     if (talk.current) clearTimeout(talk.current);
     talk.current = null;
-    window.speechSynthesis?.cancel();
+    voice.current?.pause();
   }, []);
-  const speakNext = useCallback(function next() {
-    const synth = window.speechSynthesis;
-    if (!synth) return;
-    const { say, gap } = SCRIPT[line.current % SCRIPT.length]!;
-    line.current += 1;
-    const u = new SpeechSynthesisUtterance(say);
-    const v = pickVoice();
-    if (v) u.voice = v;
-    u.lang = v?.lang ?? "en-IN"; u.rate = 0.97; u.pitch = 1.08; u.volume = speakerRef.current ? 1 : 0.55;
-    u.onend = () => { talk.current = setTimeout(next, gap); };
-    synth.speak(u);
-  }, []);
+  const speakNext = useCallback(() => { void voice.current?.play().catch(() => undefined); }, []);
 
   const accept = () => {
     audio.stopRing();
-    // iOS only allows speech that starts from a tap: speak an empty phrase now to unlock it.
-    if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); }
+    // iOS only allows audio that starts from a tap: unlock the recording now, then play it after a pause.
+    if (voice.current) { void voice.current.play().then(() => { voice.current!.pause(); voice.current!.currentTime = 0; }).catch(() => undefined); }
     audio.startLine();
     setPhase("active");
-    talk.current = setTimeout(speakNext, 1300);
   };
   const end = () => {
     stopTalking(); audio.stopAll();
@@ -155,10 +142,14 @@ export function FakeCall({ caller, onClose }: { caller: string; onClose: () => v
   };
   useEffect(() => stopTalking, [stopTalking]);
 
-  const toggleHold = useCallback(() => {
-    if (held) talk.current = setTimeout(speakNext, 900); else stopTalking();
-    setHeld(!held);
-  }, [held, speakNext, stopTalking]);
+  // Hold pauses the caller's voice; taking the call off hold resumes it after a short gap.
+  useEffect(() => {
+    if (phase !== "active") return;
+    if (held) { stopTalking(); return; }
+    const id = setTimeout(speakNext, 900);
+    return () => clearTimeout(id);
+  }, [held, phase, speakNext, stopTalking]);
+  const toggleHold = () => setHeld((h) => !h);
   const flash = useCallback((msg: string) => { setToast(msg); setTimeout(() => setToast(null), 2200); }, []);
 
   const bg = "fixed inset-0 z-[80] flex flex-col overflow-hidden text-white bg-[radial-gradient(120%_80%_at_50%_0%,#4a4542_0%,#211e1c_45%,#0a0909_100%)]";
@@ -238,7 +229,7 @@ export function FakeCall({ caller, onClose }: { caller: string; onClose: () => v
               return (
                 <li key={c.id} className="flex flex-col items-center gap-2">
                   {c.href ? <a href={c.href} className={cls} aria-label={c.label}><Icon name={c.icon} className="h-7 w-7" /></a>
-                    : <button type="button" onClick={c.act} aria-pressed={c.on} disabled={phase === "ended"} className={cls} aria-label={c.label}><Icon name={c.icon} className="h-7 w-7" /></button>}
+                    : <button type="button" onClick={() => c.act()} aria-pressed={c.on} disabled={phase === "ended"} className={cls} aria-label={c.label}><Icon name={c.icon} className="h-7 w-7" /></button>}
                   <span aria-hidden className="text-xs text-white/85">{c.label}</span>
                 </li>
               );

@@ -8,7 +8,7 @@ export function ConfirmDialog({ open, onOpenChange, title, body, confirmLabel, o
   { open: boolean; onOpenChange: (o: boolean) => void; title: string; body: ReactNode; confirmLabel: string; onConfirm: () => void; tone?: "primary" | "alert" | "safe"; busy?: boolean }) {
   const t = useTranslations("common");
   return (
-    <ModalOverlay isOpen={open} onOpenChange={onOpenChange} isDismissable className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center">
+    <ModalOverlay isOpen={open} onOpenChange={onOpenChange} isDismissable className="fixed inset-0 z-[75] flex items-end justify-center bg-black/50 p-4 sm:items-center">
       <Modal className="w-full max-w-md rounded-2xl bg-surface p-5 text-ink shadow-xl">
         <Dialog role="alertdialog" className="outline-none">
           <Heading slot="title" className="font-display text-xl font-semibold">{title}</Heading>
@@ -26,7 +26,7 @@ export function ConfirmDialog({ open, onOpenChange, title, body, confirmLabel, o
 export function BottomSheet({ open, onOpenChange, title, children }: { open: boolean; onOpenChange: (o: boolean) => void; title: string; children: ReactNode }) {
   const t = useTranslations("common");
   return (
-    <ModalOverlay isOpen={open} onOpenChange={onOpenChange} isDismissable className="fixed inset-0 z-50 flex items-end justify-center bg-black/50">
+    <ModalOverlay isOpen={open} onOpenChange={onOpenChange} isDismissable className="fixed inset-0 z-[75] flex items-end justify-center bg-black/50">
       <Modal className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink shadow-xl">
         <Dialog className="outline-none">
           <div aria-hidden className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-line" />
@@ -48,7 +48,7 @@ export function PinDialog({ open, onOpenChange, title, body, onSubmit, error, bu
   const tc = useTranslations("common");
   const [pin, setPin] = useState("");
   return (
-    <ModalOverlay isOpen={open} onOpenChange={(o) => { setPin(""); onOpenChange(o); }} isDismissable className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center">
+    <ModalOverlay isOpen={open} onOpenChange={(o) => { setPin(""); onOpenChange(o); }} isDismissable className="fixed inset-0 z-[75] flex items-end justify-center bg-black/50 p-4 sm:items-center">
       <Modal className="w-full max-w-sm rounded-2xl bg-surface p-5 text-ink shadow-xl">
         <Dialog className="outline-none">
           <Heading slot="title" className="font-display text-xl font-semibold">{title}</Heading>

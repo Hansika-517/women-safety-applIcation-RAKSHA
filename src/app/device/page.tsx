@@ -9,6 +9,7 @@ import { TextField } from "@/components/ui/forms";
 import { BottomSheet } from "@/components/ui/dialogs";
 import { useDevice, useDateTime } from "@/components/device/DeviceApp";
 import { Icon, type IconName } from "@/components/device/Icon";
+import { VoiceRecorder } from "@/components/device/VoiceRecorder";
 import { useNow } from "@/lib/hooks";
 import { batteryLevel, batterySupported, permissionState } from "@/lib/location";
 import { smsHref } from "@/lib/contacts";
@@ -137,7 +138,7 @@ function SosCard() {
             <label key={l} className={`cursor-pointer rounded-2xl border p-3 transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#f2a93b] ${level === l ? (l === "danger" ? "border-transparent bg-[#c62828]" : l === "caution" ? "border-transparent bg-[#b04a12]" : "border-transparent bg-[#8a6d1f]") : "border-white/15 bg-white/5 hover:bg-white/10"}`}>
               <input type="radio" name="level" value={l} checked={level === l} onChange={() => update((d) => updateSettings(d, { level: l }))} className="sr-only" />
               <span className={`block text-[0.65rem] font-bold uppercase tracking-[0.15em] ${level === l ? "text-white" : "text-white/70"}`}>{t(`level.${l}.label`)}</span>
-              <span className="mt-0.5 block text-[0.8rem] font-semibold leading-snug sm:text-sm">{t(`level.${l}.says`)}</span>
+              <span className="mt-0.5 block text-[0.8rem] [overflow-wrap:anywhere] font-semibold leading-snug sm:text-sm">{t(`level.${l}.says`)}</span>
             </label>
           ))}
         </div>
@@ -170,6 +171,7 @@ function QuickActions() {
       {msg && <p role="status" className="mt-2 text-sm">{msg}</p>}
       <BottomSheet open={callOpen} onOpenChange={setCallOpen} title={t("fake.title")}>
         <p className="text-sm text-muted">{t("fake.body")}</p>
+        <div className="mt-3"><VoiceRecorder /></div>
         <div className="mt-3"><TextField label={t("fake.caller")} value={caller} maxLength={30} onChange={(e) => setCaller(e.target.value)} /></div>
         <p className="mt-4 font-semibold">{t("fake.when")}</p>
         <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
