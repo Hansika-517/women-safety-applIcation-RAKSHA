@@ -21,6 +21,7 @@ import {
   type DeviceData, type Level,
 } from "@/lib/device";
 import "@/lib/install";
+import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { FakeCall } from "./FakeCall";
 import { Icon } from "./Icon";
 
@@ -186,7 +187,8 @@ function Shell({ children }: { children: ReactNode }) {
               <LogoSymbol size={44} />
               <span className="leading-tight"><span className="block font-display text-lg font-bold">RAKSHA</span><span className="block whitespace-nowrap max-[359px]:hidden text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted">{t("onThisPhone")}</span></span>
             </Link>
-            <span className={`ml-auto rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${online ? "bg-teal-soft text-teal" : "bg-warn-soft text-ink"}`} role="status">{online ? t("online") : t("offline")}</span>
+            <span className={`ml-auto hidden rounded-full px-3 py-1 min-[400px]:inline text-xs font-bold uppercase tracking-wider ${online ? "bg-teal-soft text-teal" : "bg-warn-soft text-ink"}`} role="status">{online ? t("online") : t("offline")}</span>
+            <ThemeToggle className="ml-auto min-[400px]:ml-0" />
             <button type="button" onClick={openVoice} className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface" aria-label={t("voice.open")}><Icon name="mic" /></button>
             <Link href="/how-it-works" className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface" aria-label={t("help")}><Icon name="help" /></Link>
           </div>
@@ -222,7 +224,7 @@ function Setup({ data, onDone }: { data: DeviceData; onDone: (d: DeviceData) => 
   const [err, setErr] = useState<"name" | "adult" | null>(null);
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-5 p-5">
-      <Link href="/" className="rounded-lg"><Lockup size={40} /></Link>
+      <div className="flex items-center justify-between"><Link href="/" className="rounded-lg"><Lockup size={40} /></Link><ThemeToggle /></div>
       <div>
         <h1 className="font-display text-3xl font-bold">{t("title")}</h1>
         <p className="mt-1 text-muted">{t("lead")}</p>
@@ -263,7 +265,7 @@ function Countdown({ level, endsAt, onCancel, onDone }: { level: Level; endsAt: 
         <p className="mx-auto mt-2 max-w-xs text-white/90">{t("countdownBody")}</p>
       </div>
       <div className="flex w-full max-w-sm flex-col gap-3">
-        <button ref={cancelRef} type="button" onClick={onCancel} className="min-h-20 w-full rounded-2xl bg-white text-2xl font-bold text-[#1F1B3A]">{t("cancel")}</button>
+        <button ref={cancelRef} type="button" onClick={onCancel} className="min-h-20 w-full rounded-2xl bg-white text-2xl font-bold text-[#1c1614]">{t("cancel")}</button>
         <a href="tel:112" className="flex min-h-14 w-full items-center justify-center rounded-2xl border-2 border-white text-lg font-bold">{t("call112")}</a>
       </div>
     </div>
@@ -298,7 +300,7 @@ function ActiveSos() {
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="sos-on" className="fixed inset-0 z-[60] overflow-y-auto bg-paper">
       <div className="mx-auto flex max-w-lg flex-col gap-4 p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:pt-10">
-        <div className="rounded-3xl bg-[radial-gradient(140%_100%_at_0%_0%,#3a1820_0%,#1F1B3A_70%)] p-5 text-white shadow-xl">
+        <div className="rounded-3xl bg-[radial-gradient(140%_100%_at_0%_0%,#4a1a14_0%,#1c1614_70%)] p-5 text-white shadow-xl">
           <div className="flex items-center justify-between">
             <span className="rounded-full bg-[#c62828] px-3 py-1 text-xs font-bold uppercase tracking-wider">{t(`level.${level}.label`)}</span>
             <span className="font-mono text-sm tabular-nums text-white/80">{Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")}</span>

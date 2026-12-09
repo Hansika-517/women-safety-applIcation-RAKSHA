@@ -1,17 +1,4 @@
-// Geometry of the RAKSHA symbol, "the open circle of care": one continuous line curving protectively
-// around a dot (the person), open at the upper right, with three subtle turns for
-// Safety. Support. Solidarity. At small sizes the turns are removed so it reads at 16px.
-export function symbolPath(opts: { r?: number; turns?: number; amp?: number; start?: number; span?: number; steps?: number } = {}) {
-  const { r = 15.5, turns = 3, amp = 1.4, start = -50, span = 300, steps = 90 } = opts;
-  const cx = 24, cy = 24;
-  const pts: string[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const a = ((start - t * span) * Math.PI) / 180;
-    const rr = r + (turns ? amp * Math.sin(t * Math.PI * turns * 2) : 0);
-    pts.push(`${(cx + rr * Math.cos(a)).toFixed(2)} ${(cy + rr * Math.sin(a)).toFixed(2)}`);
-  }
-  return "M" + pts.join(" L");
-}
-export const SYMBOL_FULL = symbolPath();
-export const SYMBOL_SMALL = symbolPath({ turns: 0, r: 15 });
+// Geometry of the RAKSHA symbol, "her, protected" (D34). Mirrors scripts/logo-path.mjs (icons).
+export const SHIELD = "M24 4.5C29.5 7.8 34.5 9 40 9.2V22.5C40 33.5 33.2 40.6 24 44C14.8 40.6 8 33.5 8 22.5V9.2C13.5 9 18.5 7.8 24 4.5Z";
+export const BODY = "M14.6 35.6C15.6 29.4 19.3 26.4 24 26.4C28.7 26.4 32.4 29.4 33.4 35.6C30.8 38.4 27.6 40.4 24 41.8C20.4 40.4 17.2 38.4 14.6 35.6Z";
+export const HEAD = { cx: 24, cy: 19.4, r: 4.7 };

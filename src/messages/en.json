@@ -1775,5 +1775,13 @@
     },
     "notPoliceTitle": "RAKSHA supplements emergency services.",
     "notPoliceBody": "It never contacts the police for you. If you are in danger, call 112."
+  },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme",
+    "title": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Match device"
   }
 }

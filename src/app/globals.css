@@ -31,23 +31,24 @@
 }
 
 [data-theme="dark"] {
-  --ink: #f3efe7;
-  --paper: #14122a;
-  --surface: #1d1a38;
-  --surface-2: #26224a;
-  --line: #3b3666;
-  --muted: #b9b4cc;
+  /* Warm charcoal: the light theme turned inside out (paper <-> ink), with no blue or indigo tints. */
+  --ink: #f6efe4;
+  --paper: #12100e;
+  --surface: #1c1916;
+  --surface-2: #28231e;
+  --line: #3e3730;
+  --muted: #c2b8a9;
   --marigold: #f2a93b;
   --marigold-deep: #f2a93b;
-  --teal: #4fc3b3;
-  --teal-soft: #173a3a;
-  --alert: #c62828;
-  --alert-text: #ff6b5e;
-  --alert-soft: #3a1820;
+  --teal: #7fd394;
+  --teal-soft: #1a2a1d;
+  --alert: #d32f2f;
+  --alert-text: #ff7a6b;
+  --alert-soft: #3a1714;
   --on-alert: #ffffff;
-  --on-ink: #14122a;
+  --on-ink: #12100e;
   --focus: #f2a93b;
-  --warn-soft: #3a2f18;
+  --warn-soft: #3a2b12;
   color-scheme: dark;
 }
 

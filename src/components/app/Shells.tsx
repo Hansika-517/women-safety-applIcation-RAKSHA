@@ -11,6 +11,7 @@ import { Banner, DemoBanner, LinkButton, Loading } from "@/components/ui/basic";
 import { Call112 } from "@/components/ui/sos";
 import { SosProvider, useSos } from "./SosController";
 import { SharingBanner } from "./SharingBanner";
+import { ThemeToggle } from "./ThemeToggle";
 import { env } from "@/lib/env";
 
 export function LanguageSwitch({ compact = false }: { compact?: boolean }) {
@@ -50,6 +51,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Link href="/" className="rounded-lg" aria-label={t("homeAria")}><Lockup size={36} /></Link>
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <LanguageSwitch compact />
             <Link href={!configured ? "/device" : session ? "/home" : "/sign-in"} className="inline-flex min-h-12 items-center rounded-xl bg-ink px-4 font-semibold text-on-ink">{!configured ? t("deviceSos") : session ? t("openApp") : t("signIn")}</Link>
           </div>

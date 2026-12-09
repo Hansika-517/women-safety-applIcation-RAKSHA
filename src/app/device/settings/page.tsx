@@ -10,6 +10,7 @@ import { LANGS, useLang } from "@/components/providers/I18n";
 import { useDevice } from "@/components/device/DeviceApp";
 import { Icon } from "@/components/device/Icon";
 import { withBase } from "@/lib/base-path";
+import { getThemeChoice, onThemeChange, setThemeChoice, type ThemeChoice } from "@/lib/theme";
 import { canPromptInstall, isInstalled, onInstallChange, promptInstall } from "@/lib/install";
 import { eraseDevice, updateSettings, type Countdown, type DeviceSettings } from "@/lib/device";
 
@@ -57,6 +58,9 @@ export default function SettingsPage() {
   const [installable, setInstallable] = useState(false);
   const [installed, setInstalled] = useState(false);
   const [erase, setErase] = useState(false);
+  const tt = useTranslations("theme");
+  const [theme, setTheme] = useState<ThemeChoice>("system");
+  useEffect(() => { const u = () => setTheme(getThemeChoice()); u(); return onThemeChange(u); }, []);
   useEffect(() => {
     const u = () => { setInstallable(canPromptInstall()); setInstalled(isInstalled()); };
     u(); return onInstallChange(u);
@@ -90,6 +94,11 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       <h1 className="font-display text-3xl font-bold">{t("title")}</h1>
+
+      <Section id="s-theme" title={tt("title")}>
+        <Segmented label={tt("title")} value={theme} options={(["light", "dark", "system"] as const).map((v) => ({ v, label: tt(v) }))}
+          onChange={(v) => { setThemeChoice(v); setTheme(v); }} />
+      </Section>
 
       <Section id="s-lang" title={t("language")}>
         <Segmented label={t("language")} value={lang} options={LANGS.map((l) => ({ v: l.id, label: l.label }))} onChange={setLang} />

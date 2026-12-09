@@ -103,7 +103,7 @@ To be written per stage, before building each page. Stage 1 writes `/styleguide`
 Rules that follow from the measurements: on light backgrounds Marigold is used **only as a fill with Ink text on it** (8.24), never as text, icon or focus ring. Focus ring: 3px Ink on light, 3px Marigold on dark.
 Type: Bricolage Grotesque (display, Latin only), Noto Sans / Noto Sans Kannada / Noto Sans Devanagari (text), body 16px min, line height 1.5 (1.6 for Indic scripts). Spacing on a 4px scale. Radius 12 (cards), 999 (SOS). Motion 150–250 ms ease-out; `prefers-reduced-motion` turns it off.
 Signature: the **path line**, a 3px Ink/Marigold route line with nodes. StatusPath uses it for delivery states (queued → accepted → delivered → opened → acknowledged), journeys and onboarding progress.
-Logo: "open circle of care", one continuous path line curving around a dot, open on one side, with three subtle turns (simplified to one turn at 16px). Built as original SVG in Stage 1 and shown on /styleguide for approval.
+Logo: "her, protected" (D34, replaces the Stage 1 "open circle of care"). A shield in ink holds a woman's figure in marigold, and her shoulders meet the shield's base. The outline is thicker below 24px. It is original SVG (`src/lib/logo.ts`), shown on /styleguide.
 
 ## 6. Acceptance criteria
 As listed in the brief, §18 (copied into PROGRESS.md as the release checklist), plus each module's ten points.

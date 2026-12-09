@@ -35,14 +35,14 @@ export default function Styleguide() {
       </header>
 
       <section aria-labelledby="logo">
-        <h2 id="logo" className="font-display text-2xl font-semibold">Logo: the open circle of care</h2>
-        <p className="mt-1 max-w-prose">One continuous path line curves protectively around a single dot, the person. The circle stays open: protection without confinement. Three subtle turns stand for Safety. Support. Solidarity. Below 24px the turns are removed so the mark stays clear.</p>
+        <h2 id="logo" className="font-display text-2xl font-semibold">Logo: her, protected</h2>
+        <p className="mt-1 max-w-prose">RAKSHA means protection. A shield, the protection her trusted circle gives, holds a woman&apos;s figure in marigold. Her shoulders meet the base of the shield, so she and the protection form one shape. Below 24px the outline gets thicker so the mark stays clear.</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Card><p className="mb-2 text-sm font-semibold">Symbol, colour</p><LogoSymbol size={96} title="RAKSHA symbol" /></Card>
           <Card><p className="mb-2 text-sm font-semibold">Horizontal lockup</p><Lockup size={48} /></Card>
           <Card><p className="mb-2 text-sm font-semibold">Stacked lockup with tagline</p><Lockup layout="stacked" size={40} tagline /></Card>
           <Card><p className="mb-2 text-sm font-semibold">One colour</p><span className="text-ink"><Lockup size={40} tone="mono" /></span></Card>
-          <div className="rounded-xl bg-[#1F1B3A] p-4"><p className="mb-2 text-sm font-semibold text-[#FAF7F2]">Reversed</p><Lockup size={40} tone="reversed" /></div>
+          <div className="rounded-xl bg-[#12100E] p-4"><p className="mb-2 text-sm font-semibold text-[#FAF7F2]">Reversed</p><Lockup size={40} tone="reversed" /></div>
           <Card><p className="mb-2 text-sm font-semibold">Small sizes (48, 32, 24, 16 px)</p><div className="flex items-end gap-4"><LogoSymbol size={48} /><LogoSymbol size={32} /><LogoSymbol size={24} /><LogoSymbol size={16} /></div></Card>
         </div>
         <ul className="mt-4 list-disc space-y-1 pl-5 text-[0.95rem]">

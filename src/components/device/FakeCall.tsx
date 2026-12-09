@@ -161,9 +161,9 @@ export function FakeCall({ caller, onClose }: { caller: string; onClose: () => v
   }, [held, speakNext, stopTalking]);
   const flash = useCallback((msg: string) => { setToast(msg); setTimeout(() => setToast(null), 2200); }, []);
 
-  const bg = "fixed inset-0 z-[80] flex flex-col overflow-hidden text-white bg-[radial-gradient(120%_80%_at_50%_0%,#3b3f5c_0%,#1b1d2e_45%,#0b0c14_100%)]";
+  const bg = "fixed inset-0 z-[80] flex flex-col overflow-hidden text-white bg-[radial-gradient(120%_80%_at_50%_0%,#4a4542_0%,#211e1c_45%,#0a0909_100%)]";
   const avatar = (size: string, text: string) => (
-    <div aria-hidden className={`flex ${size} items-center justify-center rounded-full bg-gradient-to-br from-[#8e9eab] to-[#4b5563] font-semibold text-white shadow-[0_10px_40px_rgba(0,0,0,.45)] ring-1 ring-white/20`}>{text}</div>
+    <div aria-hidden className={`flex ${size} items-center justify-center rounded-full bg-gradient-to-br from-[#a39e98] to-[#57524d] font-semibold text-white shadow-[0_10px_40px_rgba(0,0,0,.45)] ring-1 ring-white/20`}>{text}</div>
   );
 
   if (phase === "ringing") {

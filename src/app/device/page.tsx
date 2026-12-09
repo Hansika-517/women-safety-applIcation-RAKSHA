@@ -104,7 +104,7 @@ function SosCard() {
   const wait = level === "danger" ? 0 : data.settings.countdownS;
   const n = data.contacts.length;
   return (
-    <section aria-labelledby="sos-h" className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(120%_90%_at_0%_0%,#3a1a2c_0%,#1F1B3A_45%,#0f1f24_100%)] p-5 text-white shadow-[0_20px_50px_-20px_rgba(31,27,58,.7)] sm:p-6">
+    <section aria-labelledby="sos-h" className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(120%_90%_at_0%_0%,#3d1a14_0%,#221714_45%,#141110_100%)] p-5 text-white shadow-[0_20px_50px_-20px_rgba(20,10,5,.75)] ring-1 ring-white/5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 id="sos-h" className="text-[0.7rem] font-bold uppercase tracking-[0.25em] text-white/60">{t("levelTitle")}</h2>
@@ -134,7 +134,7 @@ function SosCard() {
         <legend className="sr-only">{t("levelTitle")}</legend>
         <div className="grid grid-cols-3 gap-2">
           {LEVELS.map((l: Level) => (
-            <label key={l} className={`cursor-pointer rounded-2xl border p-3 transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#f2a93b] ${level === l ? (l === "danger" ? "border-transparent bg-[#c62828]" : l === "caution" ? "border-transparent bg-[#b26a00]" : "border-transparent bg-[#2f6f68]") : "border-white/15 bg-white/5 hover:bg-white/10"}`}>
+            <label key={l} className={`cursor-pointer rounded-2xl border p-3 transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#f2a93b] ${level === l ? (l === "danger" ? "border-transparent bg-[#c62828]" : l === "caution" ? "border-transparent bg-[#b04a12]" : "border-transparent bg-[#8a6d1f]") : "border-white/15 bg-white/5 hover:bg-white/10"}`}>
               <input type="radio" name="level" value={l} checked={level === l} onChange={() => update((d) => updateSettings(d, { level: l }))} className="sr-only" />
               <span className={`block text-[0.65rem] font-bold uppercase tracking-[0.15em] ${level === l ? "text-white" : "text-white/70"}`}>{t(`level.${l}.label`)}</span>
               <span className="mt-0.5 block text-[0.8rem] font-semibold leading-snug sm:text-sm">{t(`level.${l}.says`)}</span>

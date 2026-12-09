@@ -1,4 +1,4 @@
-import { SYMBOL_FULL, SYMBOL_SMALL } from "@/lib/logo";
+import { BODY, HEAD, SHIELD } from "@/lib/logo";
 
 type Tone = "color" | "mono" | "reversed";
 const toneColors: Record<Tone, { line: string; dot: string; text: string }> = {
@@ -7,14 +7,15 @@ const toneColors: Record<Tone, { line: string; dot: string; text: string }> = {
   reversed: { line: "#FAF7F2", dot: "#F2A93B", text: "#FAF7F2" },
 };
 
-/** The RAKSHA symbol: the open circle of care. Below 24px the three turns are simplified away. */
+/** The RAKSHA symbol, "her, protected": a shield holding a woman's figure. Thicker outline below 24px. */
 export function LogoSymbol({ size = 40, tone = "color", title }: { size?: number; tone?: Tone; title?: string }) {
   const c = toneColors[tone];
   const small = size < 24;
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
-      <path d={small ? SYMBOL_SMALL : SYMBOL_FULL} fill="none" stroke={c.line} strokeWidth={small ? 5.5 : 4} strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="24" cy="24" r={small ? 6 : 5.5} fill={c.dot} />
+      <path d={SHIELD} fill="none" stroke={c.line} strokeWidth={small ? 4.2 : 3.4} strokeLinejoin="round" />
+      <path d={BODY} fill={c.dot} />
+      <circle cx={HEAD.cx} cy={HEAD.cy} r={HEAD.r} fill={c.dot} />
     </svg>
   );
 }

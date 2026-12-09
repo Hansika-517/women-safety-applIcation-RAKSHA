@@ -3,6 +3,7 @@
 // locally stored copy of these display settings (M6e).
 import { useEffect } from "react";
 import { useAuth } from "./Auth";
+import { applyTheme, onThemeChange } from "@/lib/theme";
 
 export function DisplaySettings() {
   const { prefs } = useAuth();
@@ -14,10 +15,9 @@ export function DisplaySettings() {
     el.dataset.a11y = a ? "on" : "off";
     el.dataset.contrast = c ? "high" : "normal";
     el.dataset.motion = m ? "reduced" : "auto";
-    const theme = localStorage.getItem("raksha.theme");
-    const dark = theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    el.dataset.theme = dark ? "dark" : "light";
+    applyTheme();
   }, [prefs]);
+  useEffect(() => onThemeChange(() => undefined), []);
   return null;
 }
 

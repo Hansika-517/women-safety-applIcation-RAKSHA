@@ -2,18 +2,17 @@
 // Run: npm run icons
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
-import { symbolPath } from "./logo-path.mjs";
+import { BODY, HEAD, SHIELD } from "./logo-path.mjs";
 
 const INK = "#1F1B3A", MARIGOLD = "#F2A93B", PAPER = "#FAF7F2";
-const full = symbolPath(), small = symbolPath({ turns: 0, r: 15 });
 
 // pad: fraction of the canvas kept free around the symbol (maskable icons need ~20% safe zone)
 function svg({ bg = PAPER, line = INK, dot = MARIGOLD, pad = 0.08, simple = false, rounded = 0 }) {
   const s = 48 / (1 - 2 * pad), off = -(s - 48) / 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${off} ${off} ${s} ${s}">` +
     (bg ? `<rect x="${off}" y="${off}" width="${s}" height="${s}" rx="${rounded * s}" fill="${bg}"/>` : "") +
-    `<path d="${simple ? small : full}" fill="none" stroke="${line}" stroke-width="${simple ? 5.5 : 4}" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<circle cx="24" cy="24" r="${simple ? 6 : 5.5}" fill="${dot}"/></svg>`;
+    `<path d="${SHIELD}" fill="none" stroke="${line}" stroke-width="${simple ? 4.2 : 3.4}" stroke-linejoin="round"/>` +
+    `<path d="${BODY}" fill="${dot}"/><circle cx="${HEAD.cx}" cy="${HEAD.cy}" r="${HEAD.r}" fill="${dot}"/></svg>`;
 }
 
 mkdirSync("public/icons", { recursive: true });
