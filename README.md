@@ -96,6 +96,13 @@ select value from private.app_secrets where key = 'dispatch_secret';   -- put th
 This copy has **no server** (D30). It runs in **device-only mode** (D31):
 - **Sign-in:** there are no accounts. "Get started" opens /device, where she enters her name and up to 5 trusted contacts. They are stored only in her browser.
 - **SOS:** a cancellable 5-second countdown, then Call 112, "Text all my contacts" and per-contact text and call buttons. Her SMS app opens with the message and her location link, and **she presses send**. RAKSHA marks nothing as sent.
+- **Also on the phone:**
+  - emergency levels (Unsafe, Caution, Danger)
+  - a realistic **fake call** with a ringtone, a caller voice, a timer and in-call controls
+  - Safe Journey check-ins
+  - shake to alert, and a voice assistant with a safe word
+  - text size, high contrast and voice guidance
+  - a test alert, and a pinned lock-screen SOS notification (D32)
 - **Not available:** automatic alerts, the live tracking page, journeys, places and the rest of the signed-in app. These need the Supabase backend, and those screens say so.
 
 The public pages all work: how it works, emergency numbers, guides, about, privacy and terms. Every push to `main` rebuilds it with `.github/workflows/pages.yml`, which publishes to the `gh-pages` branch. To build it yourself:

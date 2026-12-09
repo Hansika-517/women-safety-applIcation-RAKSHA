@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  activeSos, addDeviceContact, endSos, eraseDevice, loadDevice, removeDeviceContact, saveDevice, setupDevice, startSos,
-  DEVICE_KEY, MAX_DEVICE_CONTACTS, type DeviceData,
+  activeSos, addDeviceContact, countdownFor, endJourney, endSos, eraseDevice, extendJourney, hasSafeWord, loadDevice, removeDeviceContact,
+  saveDevice, setupDevice, startJourney, startSos, updateSettings, DEFAULT_SETTINGS, DEVICE_KEY, MAX_DEVICE_CONTACTS, type DeviceData,
 } from "@/lib/device";
 
 function mem() {
@@ -48,5 +48,35 @@ describe("device-only mode (D31)", () => {
     expect(loadDevice(s).name).toBe("Asha");
     eraseDevice(s);
     expect(loadDevice(s).adult).toBe(false);
+  });
+
+  it("danger starts at once, other levels wait, shake always waits at least 5 s", () => {
+    const s = { ...DEFAULT_SETTINGS, countdownS: 3 as const };
+    expect(countdownFor("danger", s)).toBe(0);
+    expect(countdownFor("caution", s)).toBe(3);
+    expect(countdownFor("danger", s, "shake")).toBe(5);
+    expect(countdownFor("unsafe", { ...s, countdownS: 10 }, "shake")).toBe(10);
+    expect(countdownFor("unsafe", s, "safeword")).toBe(0);
+  });
+
+  it("matches the safe word only as a whole word, in any script", () => {
+    expect(hasSafeWord("please call pineapple now", "Pineapple")).toBe(true);
+    expect(hasSafeWord("I like pineapples", "pineapple")).toBe(false);
+    expect(hasSafeWord("anything", "")).toBe(false);
+    expect(hasSafeWord("ನನಗೆ ಮಾವು ಬೇಕು", "ಮಾವು")).toBe(true);
+    expect(hasSafeWord("ಮಾವುಗಳು", "ಮಾವು")).toBe(false);
+  });
+
+  it("cleans settings and keeps journeys between 5 minutes and 4 hours", () => {
+    let d = loadDevice(mem());
+    d = updateSettings(d, { safeWord: "  Mango ", callerName: "   " });
+    expect(d.settings.safeWord).toBe("mango");
+    expect(d.settings.callerName).toBe(DEFAULT_SETTINGS.callerName);
+    const now = new Date("2026-12-09T10:00:00Z");
+    d = startJourney(d, "Hostel", 1, now);
+    expect(d.journey?.dueAt).toBe("2026-12-09T10:05:00.000Z");
+    expect(new Date(extendJourney(d, 15).journey!.dueAt).getTime()).toBeGreaterThanOrEqual(new Date("2026-12-09T10:20:00Z").getTime());
+    expect(endJourney(d).journey).toBeNull();
+    expect(startSos(d, now, "caution").sos[0].level).toBe("caution");
   });
 });

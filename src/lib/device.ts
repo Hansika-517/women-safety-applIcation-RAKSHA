@@ -6,12 +6,27 @@
 import { normalisePhone } from "./contacts";
 
 export interface DeviceContact { id: string; name: string; phone: string }
-export interface DeviceSos { startedAt: string; endedAt?: string }
-export interface DeviceData { v: 1; name: string; adult: boolean; contacts: DeviceContact[]; sos: DeviceSos[] }
+/** Emergency levels: unsafe and caution wait for the cancellation countdown; danger starts at once. */
+export type Level = "unsafe" | "caution" | "danger";
+export const LEVELS: Level[] = ["unsafe", "caution", "danger"];
+export interface DeviceSos { startedAt: string; endedAt?: string; level?: Level }
+export type Countdown = 0 | 3 | 5 | 10;
+export interface DeviceSettings {
+  countdownS: Countdown; shake: boolean; safeWord: string; textSize: "small" | "standard" | "large";
+  highContrast: boolean; voiceGuidance: boolean; callerName: string; level: Level;
+}
+export interface DeviceJourney { dest: string; startedAt: string; dueAt: string }
+export interface DeviceData {
+  v: 1; name: string; adult: boolean; contacts: DeviceContact[]; sos: DeviceSos[];
+  settings: DeviceSettings; journey: DeviceJourney | null;
+}
+export const DEFAULT_SETTINGS: DeviceSettings = {
+  countdownS: 5, shake: false, safeWord: "", textSize: "standard", highContrast: false, voiceGuidance: false, callerName: "Amma", level: "danger",
+};
 
 export const DEVICE_KEY = "raksha.device";
 export const MAX_DEVICE_CONTACTS = 5;
-const EMPTY: DeviceData = { v: 1, name: "", adult: false, contacts: [], sos: [] };
+const EMPTY: DeviceData = { v: 1, name: "", adult: false, contacts: [], sos: [], settings: DEFAULT_SETTINGS, journey: null };
 
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 const store = (): Store | null => (typeof localStorage === "undefined" ? null : localStorage);
@@ -19,7 +34,7 @@ const store = (): Store | null => (typeof localStorage === "undefined" ? null : 
 export function loadDevice(s: Store | null = store()): DeviceData {
   try {
     const d = JSON.parse(s?.getItem(DEVICE_KEY) ?? "null");
-    if (d && d.v === 1 && Array.isArray(d.contacts) && Array.isArray(d.sos)) return { ...EMPTY, ...d };
+    if (d && d.v === 1 && Array.isArray(d.contacts) && Array.isArray(d.sos)) return { ...EMPTY, ...d, settings: { ...DEFAULT_SETTINGS, ...d.settings } };
   } catch { /* corrupted copy: start again */ }
   return { ...EMPTY, contacts: [], sos: [] };
 }
@@ -49,11 +64,44 @@ export function removeDeviceContact(d: DeviceData, id: string): DeviceData {
 
 /** The open SOS, if any. Only the 20 most recent SOS times are kept. */
 export function activeSos(d: DeviceData): DeviceSos | undefined { const l = d.sos[d.sos.length - 1]; return l && !l.endedAt ? l : undefined; }
-export function startSos(d: DeviceData, now: Date): DeviceData {
+export function startSos(d: DeviceData, now: Date, level: Level = "danger"): DeviceData {
   if (activeSos(d)) return d;
-  return { ...d, sos: [...d.sos, { startedAt: now.toISOString() }].slice(-20) };
+  return { ...d, sos: [...d.sos, { startedAt: now.toISOString(), level }].slice(-20) };
 }
 export function endSos(d: DeviceData, now: Date): DeviceData {
   if (!activeSos(d)) return d;
   return { ...d, sos: d.sos.map((s, i) => (i === d.sos.length - 1 ? { ...s, endedAt: now.toISOString() } : s)) };
 }
+
+/** Seconds to wait before an SOS starts: danger never waits; shake always waits at least 5 s (accidents). */
+export function countdownFor(level: Level, s: DeviceSettings, source: "button" | "voice" | "shake" | "journey" | "safeword" = "button"): number {
+  if (source === "safeword") return 0;
+  if (source === "shake") return Math.max(5, s.countdownS);
+  return level === "danger" ? 0 : s.countdownS;
+}
+
+export function updateSettings(d: DeviceData, patch: Partial<DeviceSettings>): DeviceData {
+  const next = { ...d.settings, ...patch };
+  next.safeWord = next.safeWord.trim().toLowerCase().slice(0, 40);
+  next.callerName = next.callerName.trim().slice(0, 30) || DEFAULT_SETTINGS.callerName;
+  return { ...d, settings: next };
+}
+
+/** A safe word matches only as whole words, so "red" does not fire on "bored". */
+export function hasSafeWord(transcript: string, word: string): boolean {
+  const w = word.trim().toLowerCase();
+  if (!w) return false;
+  const esc = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^\\p{L}\\p{M}\\p{N}])${esc}($|[^\\p{L}\\p{M}\\p{N}])`, "u").test(transcript.toLowerCase());
+}
+
+export function startJourney(d: DeviceData, dest: string, minutes: number, now: Date): DeviceData {
+  const m = Math.min(Math.max(Math.round(minutes), 5), 240);
+  return { ...d, journey: { dest: dest.trim().slice(0, 80), startedAt: now.toISOString(), dueAt: new Date(now.getTime() + m * 60000).toISOString() } };
+}
+export function extendJourney(d: DeviceData, minutes: number): DeviceData {
+  if (!d.journey) return d;
+  const base = Math.max(Date.now(), new Date(d.journey.dueAt).getTime());
+  return { ...d, journey: { ...d.journey, dueAt: new Date(base + minutes * 60000).toISOString() } };
+}
+export function endJourney(d: DeviceData): DeviceData { return { ...d, journey: null }; }

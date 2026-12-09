@@ -46,6 +46,15 @@ Device-only mode (D31) was checked in Chromium at 360 px against the static buil
 - The `/home?sos=1` shortcut redirects to the countdown.
 - axe found no violations on the main and SOS screens.
 
+The device app (D32) was also checked in Chromium against the static build:
+- setup; adding a contact; the test alert link
+- text size, countdown and safe word settings
+- Caution level: a 3 s countdown, then cancel
+- Danger level: starts at once, and the SMS carries the Danger message and location
+- fake call: ring, accept, timer, speaker, keypad, end
+- starting a journey
+- axe: no violations on Home, Contacts, Settings, the SOS screen, the incoming call and the in-call screen
+- no horizontal scrolling at 320 and 768 px; desktop layout uses a side rail
 Unit tests: `tests/unit/device.test.ts`. The full app still needs the hosted Supabase and Vercel steps in the README.
 
 ## Features
