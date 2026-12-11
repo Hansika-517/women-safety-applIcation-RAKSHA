@@ -24,6 +24,7 @@ import "@/lib/install";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { FakeCall } from "./FakeCall";
 import { Icon } from "./Icon";
+import { HelpMenu } from "./HelpMenu";
 
 type Source = "button" | "voice" | "shake" | "journey" | "safeword";
 interface Ctx {
@@ -36,6 +37,8 @@ interface Ctx {
   speak: (text: string) => void;
   shareLocation: () => Promise<"shared" | "sms" | "failed">;
   openVoice: () => void;
+  /** An SOS, countdown, fake call or the voice assistant is on screen: nothing else may pop up. */
+  busy: boolean;
 }
 const DeviceCtx = createContext<Ctx | null>(null);
 export function useDevice(): Ctx {
@@ -138,7 +141,8 @@ function Runtime({ data, update, children }: { data: DeviceData; update: Ctx["up
     return () => window.removeEventListener("devicemotion", onMotion);
   }, [data.settings.shake, data.settings.level, trigger]);
 
-  const ctx: Ctx = { data, update, trigger, scheduleCall, pendingCallAt, cancelCall, speak, shareLocation, openVoice: () => setVoiceOpen(true) };
+  const ctx: Ctx = { data, update, trigger, scheduleCall, pendingCallAt, cancelCall, speak, shareLocation, openVoice: () => setVoiceOpen(true),
+    busy: !!open || !!countdown || calling || voiceOpen };
   return (
     <DeviceCtx.Provider value={ctx}>
       <Shell>{children}</Shell>
@@ -190,7 +194,7 @@ function Shell({ children }: { children: ReactNode }) {
             <span className={`ml-auto hidden rounded-full px-3 py-1 min-[400px]:inline text-xs font-bold uppercase tracking-wider ${online ? "bg-teal-soft text-teal" : "bg-warn-soft text-ink"}`} role="status">{online ? t("online") : t("offline")}</span>
             <ThemeToggle className="ml-auto min-[400px]:ml-0" />
             <button type="button" onClick={openVoice} className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface" aria-label={t("voice.open")}><Icon name="mic" /></button>
-            <Link href="/how-it-works" className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface" aria-label={t("help")}><Icon name="help" /></Link>
+            <HelpMenu />
           </div>
         </header>
         {pendingCallAt && (

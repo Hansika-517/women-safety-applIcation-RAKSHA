@@ -58,7 +58,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
         </div>
         <nav aria-label={t("publicNav")} className="mx-auto max-w-5xl overflow-x-auto px-2 pb-2">
           <ul className="flex gap-1 whitespace-nowrap text-sm font-semibold">
-            {[["/how-it-works", "howItWorks"], ["/emergency", "emergency"], ["/places", "places"], ["/learn", "learn"], ["/about", "about"]].map(([h, k]) => (
+            {[["/how-it-works", "howItWorks"], ["/emergency", "emergency"], ["/places", "places"], ["/learn", "learn"], ["/self-defense", "selfDefense"], ["/about", "about"]].map(([h, k]) => (
               <li key={h}><Link href={h} className="inline-flex min-h-12 items-center rounded-lg px-3 hover:bg-surface-2">{t(k)}</Link></li>
             ))}
           </ul>

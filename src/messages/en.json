@@ -43,7 +43,8 @@
     "learn": "Learn",
     "about": "About",
     "useDevice": "Use SOS on this phone without an account",
-    "deviceSos": "Use SOS"
+    "deviceSos": "Use SOS",
+    "selfDefense": "Self-defense"
   },
   "footer": {
     "disclaimer": "RAKSHA alerts the people you choose. It does not contact the police or any emergency service. In an emergency, call 112.",
@@ -211,6 +212,10 @@
       "mock": {
         "name": "Simulated channel",
         "limit": "For testing only. Refused in production. Marked DEMO everywhere."
+      },
+      "selfDefense": {
+        "name": "Self-defense moves",
+        "limit": "Three illustrated cards (Palm Strike, Wrist Escape, Knee Strike), available offline once loaded. General guidance, not a substitute for a class."
       }
     },
     "browserTitle": "What a browser app cannot do",
@@ -1466,7 +1471,8 @@
       "partnerPlaces": "Your partner places",
       "campus": "Campus alerts",
       "moderate": "Moderation",
-      "admin": "Administration"
+      "admin": "Administration",
+      "selfDefense": "Self-defense moves"
     }
   },
   "discreet": {
@@ -1790,7 +1796,9 @@
       "none": "No caller voice yet: the call stays quiet after you answer.",
       "error": "The microphone could not be used. Allow it in the browser's site settings.",
       "unsupported": "This browser cannot record audio, so the fake call stays quiet after you answer."
-    }
+    },
+    "helpMenu": "Help",
+    "selfDefense": "Self-defense moves"
   },
   "theme": {
     "toLight": "Switch to light theme",
@@ -1799,5 +1807,51 @@
     "light": "Light",
     "dark": "Dark",
     "system": "Match device"
+  },
+  "selfDefense": {
+    "title": "Self-defense moves",
+    "lead": "Three simple moves to break free and get away. Swipe through the cards.",
+    "carousel": "carousel",
+    "carouselLabel": "Self-defense moves",
+    "slide": "card",
+    "slideOf": "{n} of {total}: {title}",
+    "swipeHint": "Self-defense cards. Swipe, or use the left and right arrow keys.",
+    "prev": "Previous move",
+    "next": "Next move",
+    "show": "Show {title}",
+    "position": "Move {n} of {total}: {title}",
+    "palm": {
+      "title": "Palm Strike",
+      "alt": "You push the heel of your palm up under the other person's chin.",
+      "s1": "Stand with your feet apart and your hands up in front of your face.",
+      "s2": "Bend your fingers back and push the heel of your palm hard up into their nose or chin.",
+      "s3": "Pull your hand back, shout, and run to a busy place."
+    },
+    "wrist": {
+      "title": "Wrist Escape",
+      "alt": "You turn your wrist toward the other person's thumb and pull it free.",
+      "s1": "Stay calm and make a fist with the hand they are holding.",
+      "s2": "Turn your wrist toward their thumb, the weakest part of the grip.",
+      "s3": "Pull out sharply through that gap, bending your elbow toward them, then run."
+    },
+    "knee": {
+      "title": "Knee Strike",
+      "alt": "You hold the other person's shoulders and drive your knee up.",
+      "s1": "If they are close, grab their shoulders to hold them steady.",
+      "s2": "Drive your knee up hard into their groin or thigh.",
+      "s3": "Push them away the moment they let go, and run."
+    },
+    "safetyTitle": "Before you use these",
+    "safety1": "Your goal is to get away, not to fight. Use force only to break free.",
+    "safety2": "Practise slowly with someone you trust, never at full force.",
+    "safety3": "A class with a trained instructor teaches these moves properly.",
+    "call112": "Call 112",
+    "offline": "These cards are saved on your device, so they also work without internet once RAKSHA has been opened online.",
+    "introTitle": "Learn 3 self-defense moves",
+    "introBody": "Short, illustrated steps for a palm strike, a wrist escape and a knee strike. It takes about a minute.",
+    "watchNow": "Watch now",
+    "later": "Later",
+    "dontShow": "Don't show again",
+    "laterHint": "Choose Later and we'll ask again tomorrow. The moves are always under the Help (?) button."
   }
 }

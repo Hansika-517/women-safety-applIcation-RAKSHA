@@ -28,6 +28,7 @@ export const CAPABILITIES: Capability[] = [
   { id: "a11y", cls: ["WEB"], status: "live" },
   { id: "widgets", cls: ["NATIVE"], status: "native" },
   { id: "shortcut", cls: ["WEB"], status: "live" },
+  { id: "selfDefense", cls: ["WEB"], status: "live" },
   { id: "police", cls: ["EXTERNAL"], status: "not_built" },
   { id: "mock", cls: ["DEMO"], status: "demo" },
 ];

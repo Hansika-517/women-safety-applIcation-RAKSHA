@@ -10,6 +10,7 @@ import { BottomSheet } from "@/components/ui/dialogs";
 import { useDevice, useDateTime } from "@/components/device/DeviceApp";
 import { Icon, type IconName } from "@/components/device/Icon";
 import { VoiceRecorder } from "@/components/device/VoiceRecorder";
+import { SelfDefenseIntro } from "@/components/learn/SelfDefenseIntro";
 import { useNow } from "@/lib/hooks";
 import { batteryLevel, batterySupported, permissionState } from "@/lib/location";
 import { smsHref } from "@/lib/contacts";
@@ -19,7 +20,7 @@ export default function Page() { return <Suspense><Home /></Suspense>; }
 
 function Home() {
   const t = useTranslations("device");
-  const { data, trigger } = useDevice();
+  const { data, trigger, busy } = useDevice();
   const params = useSearchParams();
   const used = useRef(false);
   // Home-screen shortcut and lock-screen notification open /device?sos=1: start the (cancellable) countdown.
@@ -42,6 +43,7 @@ function Home() {
           <Recent />
         </div>
       </div>
+      <SelfDefenseIntro href="/device/self-defense" blocked={busy} dueAt={data.journey?.dueAt} />
     </div>
   );
 }

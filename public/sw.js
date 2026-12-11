@@ -4,7 +4,7 @@
  * - Push: shows the alert and confirms receipt to the server ("delivered" evidence, ARCHITECTURE §5).
  * - Never caches API responses, tracking pages (/t/) or invitations (/invite/): they are personal.
  */
-const VERSION = "raksha-v1";
+const VERSION = "raksha-v2";
 const DEV = new URL(self.location.href).searchParams.has("dev");
 // Path prefix when served from a sub-folder (GitHub Pages build, D30); empty on a normal deployment.
 const BASE = new URL(self.location.href).pathname.replace(/\/sw\.js$/, "");
@@ -12,13 +12,29 @@ const P = (path) => BASE + path;
 // The static (GitHub Pages) build serves pages as folder/index.html, so page URLs end in "/".
 const PAGE = (path) => P(path) + (BASE ? "/" : "");
 const PRECACHE = [PAGE("/emergency"), ...["/offline.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/favicon.svg"].map(P)];
+// Pages kept for offline use together with every script and style they load (D36: self-defense cards).
+const WARM = ["/device", "/device/self-defense", "/self-defense"].map(PAGE);
 const NEVER = [/^\/t\//, /^\/invite\//, /^\/api\//, /^\/auth\//, /^\/sign-in/];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   if (DEV) return;
-  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(PRECACHE.map((u) => c.add(u).catch(() => undefined)))));
+  e.waitUntil(caches.open(VERSION).then((c) => Promise.all([
+    ...PRECACHE.map((u) => c.add(u).catch(() => undefined)),
+    ...WARM.map((u) => warm(c, u)),
+  ])));
 });
+
+async function warm(cache, url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const html = await res.clone().text();
+    await cache.put(url, res);
+    const assets = [...new Set(html.match(/[^"'\s()]*\/_next\/static\/[^"'\s()]+/g) || [])];
+    await Promise.all(assets.map((a) => cache.add(new URL(a.replace(/\\/g, ""), self.location.href).href).catch(() => undefined)));
+  } catch { /* offline during install: cached on the next visit */ }
+}
 
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {

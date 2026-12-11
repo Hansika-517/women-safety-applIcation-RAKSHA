@@ -144,3 +144,15 @@ html:not([data-motion="reduced"]) .rk-shimmer { animation: rk-shimmer 2.4s linea
 
 /* Kannada and Devanagari letters join into clusters: letter-spacing splits them apart (D35). */
 :lang(kn) [class*="tracking-"], :lang(hi) [class*="tracking-"] { letter-spacing: 0; }
+
+/* Self-defense illustrations (D36): each move plays on the visible card; static when motion is reduced. */
+@media (prefers-reduced-motion: no-preference) {
+  .rk-sd-arm.rk-sd-play { animation: rk-sd-arm 2.4s ease-in-out infinite; }
+  .rk-sd-wrist.rk-sd-play { animation: rk-sd-wrist 2.4s ease-in-out infinite; }
+  .rk-sd-knee.rk-sd-play { animation: rk-sd-knee 2.4s ease-in-out infinite; }
+  .rk-sd-hit { animation: rk-sd-hit 2.4s ease-in-out infinite; }
+}
+@keyframes rk-sd-arm { 0%, 15% { transform: scaleX(0.45); } 45%, 75% { transform: scaleX(1); } 100% { transform: scaleX(0.45); } }
+@keyframes rk-sd-wrist { 0%, 20% { transform: rotate(0deg); } 55%, 80% { transform: rotate(-70deg) translate(-6px, -4px); } 100% { transform: rotate(0deg); } }
+@keyframes rk-sd-knee { 0%, 15% { transform: rotate(48deg); } 45%, 75% { transform: rotate(0deg); } 100% { transform: rotate(48deg); } }
+@keyframes rk-sd-hit { 0%, 40% { opacity: 0; } 50%, 72% { opacity: 1; } 85%, 100% { opacity: 0; } }

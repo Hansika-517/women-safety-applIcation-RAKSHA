@@ -10,7 +10,7 @@ export default function More() {
   const groups: { title: string; items: { href: string; key: string }[] }[] = [
     { title: t("safety"), items: [{ href: "/share", key: "share" }, { href: "/messages", key: "messages" }, { href: "/readiness", key: "readiness" }, { href: "/history", key: "history" }, { href: "/discreet", key: "discreet" }] },
     { title: t("community"), items: [{ href: "/places/suggest", key: "suggest" }, { href: "/places/issue", key: "issue" }, { href: "/partner/apply", key: "partnerApply" }] },
-    { title: t("info"), items: [{ href: "/emergency", key: "emergency" }, { href: "/learn", key: "learn" }, { href: "/how-it-works", key: "howItWorks" }, { href: "/privacy", key: "privacy" }, { href: "/about", key: "about" }] },
+    { title: t("info"), items: [{ href: "/emergency", key: "emergency" }, { href: "/learn", key: "learn" }, { href: "/self-defense", key: "selfDefense" }, { href: "/how-it-works", key: "howItWorks" }, { href: "/privacy", key: "privacy" }, { href: "/about", key: "about" }] },
     { title: t("account"), items: [{ href: "/settings", key: "settings" }, { href: "/settings/card", key: "card" }] },
   ];
   const roleItems = [
