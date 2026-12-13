@@ -3,9 +3,8 @@ import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { PublicShell } from "@/components/app/Shells";
-import { Banner, Button, LinkButton, PageHeader, PageTitle } from "@/components/ui/basic";
+import { Button, PageHeader, PageTitle } from "@/components/ui/basic";
 import { TextField } from "@/components/ui/forms";
-import { Call112 } from "@/components/ui/sos";
 import { supabase } from "@/lib/supabase";
 import { env, backendConfigured } from "@/lib/env";
 import { useAuth } from "@/components/providers/Auth";
@@ -23,6 +22,9 @@ function SignInInner() {
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => { if (ready && session) router.replace(next); }, [ready, session, router, next]);
+  // A copy without a server has no accounts: go straight to the app on this phone.
+  const offlineCopy = !backendConfigured();
+  useEffect(() => { if (offlineCopy) router.replace("/device"); }, [offlineCopy, router]);
 
   const sendCode = async () => {
     setBusy(true); setErr(null);
@@ -41,12 +43,12 @@ function SignInInner() {
     await supabase().auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/sign-in?next=${encodeURIComponent(next)}` } });
   };
 
+  if (offlineCopy) return null;
   return (
     <div className="mx-auto flex max-w-md flex-col gap-4">
       <PageTitle title={t("title")} />
       <PageHeader title={t("title")} lead={t("lead")} />
-      <Banner tone="alert" title={t("emergencyTitle")}>{t("emergencyBody")}<div className="mt-2"><Call112 /></div></Banner>
-      {!backendConfigured() ? <><Banner tone="warn">{t("noBackend")}</Banner><LinkButton href="/device">{t("useDevice")}</LinkButton></> : stage === "email" ? (
+      {stage === "email" ? (
         <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); sendCode(); }}>
           <TextField label={t("email")} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           <Button type="submit" disabled={busy || !email.includes("@")}>{t("sendCode")}</Button>
@@ -62,6 +64,7 @@ function SignInInner() {
         </form>
       )}
       {err && <p role="alert" className="font-semibold text-alert-text">{err}</p>}
+      <a href="tel:112" className="mx-auto mt-2 inline-flex min-h-12 items-center px-4 font-semibold text-alert-text">{t("call112")}</a>
     </div>
   );
 }

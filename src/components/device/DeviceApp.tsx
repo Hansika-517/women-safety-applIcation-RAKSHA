@@ -227,27 +227,28 @@ function Setup({ data, onDone }: { data: DeviceData; onDone: (d: DeviceData) => 
   const [adult, setAdult] = useState(false);
   const [err, setErr] = useState<"name" | "adult" | null>(null);
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-5 p-5">
-      <div className="flex items-center justify-between"><Link href="/" className="rounded-lg"><Lockup size={40} /></Link><ThemeToggle /></div>
-      <div>
-        <h1 className="font-display text-3xl font-bold">{t("title")}</h1>
-        <p className="mt-1 text-muted">{t("lead")}</p>
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col p-5">
+      <div className="flex justify-end"><ThemeToggle /></div>
+      <div className="flex flex-1 flex-col justify-center gap-7 py-6">
+        <div className="flex flex-col items-center text-center">
+          <LogoSymbol size={72} />
+          <h1 className="mt-4 font-display text-3xl font-bold">{t("title")}</h1>
+          <p className="mt-2 max-w-xs text-muted">{t("lead")}</p>
+        </div>
+        <form className="flex flex-col gap-4 rounded-3xl border border-line bg-surface p-5 shadow-sm" onSubmit={(e) => {
+          e.preventDefault();
+          const r = setupDevice(data, name, adult);
+          if (typeof r === "string") setErr(r); else onDone(r);
+        }}>
+          <TextField label={t("name")} autoComplete="given-name" value={name} maxLength={60}
+            error={err === "name" ? t("errName") : null} onChange={(e) => setName(e.target.value)} />
+          <Checkbox label={t("adult")} checked={adult} onChange={(e) => { setAdult(e.target.checked); if (err === "adult") setErr(null); }} />
+          {err === "adult" && <p role="alert" className="-mt-2 text-sm text-alert-text">{t("errAdult")}</p>}
+          <Button type="submit">{t("start")}</Button>
+        </form>
       </div>
-      <p className="rounded-2xl border border-line bg-surface p-4 text-sm">{t("modeBody")}</p>
-      <p className="rounded-2xl border-2 border-marigold bg-warn-soft p-4 text-sm"><strong>{t("notPoliceTitle")}</strong> {t("notPoliceBody")}</p>
-      <form className="flex flex-col gap-3" onSubmit={(e) => {
-        e.preventDefault();
-        const r = setupDevice(data, name, adult);
-        if (typeof r === "string") setErr(r); else onDone(r);
-      }}>
-        <TextField label={t("name")} hint={t("nameHint")} autoComplete="given-name" value={name} maxLength={60}
-          error={err === "name" ? t("errName") : null} onChange={(e) => setName(e.target.value)} />
-        <Checkbox label={t("adult")} checked={adult} onChange={(e) => setAdult(e.target.checked)} />
-        {err === "adult" && <p role="alert" className="text-sm text-alert-text">{t("errAdult")}</p>}
-        <Button type="submit">{t("start")}</Button>
-      </form>
-      <a href="tel:112" className="flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-alert font-bold text-alert-text"><Icon name="phone" className="h-5 w-5" />{t("call112")}</a>
-    </div>
+      <a href="tel:112" className="mx-auto flex min-h-12 items-center gap-2 px-4 font-semibold text-alert-text"><Icon name="phone" className="h-5 w-5" />{t("call112")}</a>
+    </main>
   );
 }
 

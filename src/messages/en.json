@@ -383,10 +383,7 @@
     "google": "Continue with Google",
     "rateLimited": "Too many attempts. Wait a minute and try again.",
     "sendFailed": "Could not send the code. Check the address and your connection.",
-    "noBackend": "Sign-in is unavailable because this copy is not connected to its server.",
-    "emergencyTitle": "In danger right now?",
-    "emergencyBody": "You do not need an account to call for help.",
-    "useDevice": "Use SOS on this phone without an account"
+    "call112": "Emergency? Call 112"
   },
   "onboarding": {
     "title": "Set up RAKSHA",
@@ -1524,9 +1521,7 @@
   "device": {
     "title": "RAKSHA on this phone",
     "lead": "Use SOS without an account. Your name and contacts stay on this phone.",
-    "modeBody": "This copy of RAKSHA has no server. Your name and contacts are stored only on this phone. When you start an SOS, RAKSHA opens your SMS app with the message and your location, and you press send. Nothing is sent automatically.",
     "name": "Your name",
-    "nameHint": "Shown in the SOS message to your contacts.",
     "adult": "I am 18 or older",
     "start": "Continue",
     "errName": "Enter your name.",
@@ -1780,8 +1775,6 @@
       "eraseTitle": "Erase RAKSHA data on this phone?",
       "eraseBody": "Removes your name, contacts, settings and SOS times from this browser."
     },
-    "notPoliceTitle": "RAKSHA supplements emergency services.",
-    "notPoliceBody": "It never contacts the police for you. If you are in danger, call 112.",
     "noContactsSos": "No contacts yet. Add one now to text them.",
     "rec": {
       "title": "Caller voice",
