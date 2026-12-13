@@ -308,7 +308,7 @@
     },
     "children": {
       "title": "Age",
-      "body": "The pilot is for adults aged 18 and over."
+      "body": "Anyone can use RAKSHA on their phone; in that mode nothing is uploaded. On the full version with accounts, people under 18 need a parent's or guardian's consent before signing up, as India's Digital Personal Data Protection Act requires."
     },
     "contact": {
       "title": "Contact",
@@ -325,7 +325,7 @@
     },
     "eligibility": {
       "title": "Who can use it",
-      "body": "You must be 18 or older. Contacts must accept your invitation before they receive alerts."
+      "body": "Anyone can use RAKSHA. If you are under 18, a parent or guardian must agree before you create an account. Contacts must accept your invitation before they receive alerts."
     },
     "contacts": {
       "title": "Your contacts",
@@ -372,7 +372,6 @@
   "signIn": {
     "title": "Sign in",
     "lead": "We send a 6-digit code to your email. No password needed.",
-    "adultsOnly": "The pilot is for adults aged 18 and over.",
     "email": "Email",
     "sendCode": "Send code",
     "codeSent": "We sent a code to {email}. It can take a minute.",
@@ -408,7 +407,6 @@
       "c5": "You can export or delete everything at any time."
     },
     "readPrivacy": "Read the full privacy notice",
-    "age": "I am 18 or older",
     "consentCore": "I agree to the terms and the privacy notice",
     "consentLocation": "Share my location with my chosen contacts during an SOS, journey or share",
     "consentLocationHint": "Without this, alerts are sent without a location.",
@@ -1522,10 +1520,8 @@
     "title": "RAKSHA on this phone",
     "lead": "Use SOS without an account. Your name and contacts stay on this phone.",
     "name": "Your name",
-    "adult": "I am 18 or older",
     "start": "Continue",
     "errName": "Enter your name.",
-    "errAdult": "RAKSHA is for adults aged 18 and over.",
     "contactName": "Contact's name",
     "contactPhone": "Mobile number",
     "contactPhoneHint": "Indian mobile numbers can be written without +91.",
@@ -1599,7 +1595,8 @@
       "unsafe": "{name} feels unsafe and may need you. Please check on her. Sent from RAKSHA at {time}.",
       "caution": "{name} may be in danger. Please call her now. Sent from RAKSHA at {time}.",
       "danger": "SOS: {name} is in danger and needs help now. Sent from RAKSHA at {time}.",
-      "noLocation": "(Location unavailable.)"
+      "noLocation": "(Location unavailable.)",
+      "myNumber": "My number: {phone}"
     },
     "say": {
       "started": "SOS started. Text your contacts now.",
@@ -1791,7 +1788,17 @@
       "unsupported": "This browser cannot record audio, so the fake call stays quiet after you answer."
     },
     "helpMenu": "Help",
-    "selfDefense": "Self-defense moves"
+    "selfDefense": "Self-defense moves",
+    "yourPhone": "Your mobile number",
+    "yourPhoneHint": "Added to your SOS messages so your contacts can call you back.",
+    "point": {
+      "sos": "Hold SOS to text your trusted contacts with your location",
+      "circle": "Your name, number and contacts stay on this phone",
+      "tools": "Fake call, Safe Journey and self-defense moves"
+    },
+    "yourEmail": "Email (optional)",
+    "errEmail": "Enter a valid email address, or leave it empty.",
+    "setupLang": "Language"
   },
   "theme": {
     "toLight": "Switch to light theme",

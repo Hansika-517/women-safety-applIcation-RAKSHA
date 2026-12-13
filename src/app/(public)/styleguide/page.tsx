@@ -126,7 +126,7 @@ export default function Styleguide() {
         <TextField label="Phone" error="Enter a 10-digit mobile number" defaultValue="12" />
         <Select label="Language" options={[{ value: "en", label: "English" }, { value: "kn", label: "ಕನ್ನಡ" }]} />
         <TextArea label="Notes" />
-        <Checkbox label="I am 18 or older" />
+        <Checkbox label="Share my location during an SOS" />
         <Switch label="Discreet mode" hint="Neutral screen, no sound" isSelected={sw} onChange={setSw} />
         <RadioCards legend="How SOS starts" value={radio} onChange={setRadio} options={[{ value: "tap", label: "Tap once" }, { value: "hold", label: "Press and hold" }]} />
       </section>

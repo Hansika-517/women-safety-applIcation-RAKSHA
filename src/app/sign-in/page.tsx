@@ -53,7 +53,6 @@ function SignInInner() {
           <TextField label={t("email")} type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           <Button type="submit" disabled={busy || !email.includes("@")}>{t("sendCode")}</Button>
           {env.googleAuth && <Button variant="secondary" onClick={google}>{t("google")}</Button>}
-          <p className="text-sm text-muted">{t("adultsOnly")}</p>
         </form>
       ) : (
         <form className="flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); verify(); }}>

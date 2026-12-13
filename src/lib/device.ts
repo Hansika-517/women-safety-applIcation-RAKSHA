@@ -17,7 +17,9 @@ export interface DeviceSettings {
 }
 export interface DeviceJourney { dest: string; startedAt: string; dueAt: string }
 export interface DeviceData {
-  v: 1; name: string; adult: boolean; contacts: DeviceContact[]; sos: DeviceSos[];
+  /** `ready`: the first screen is done. `phone`: her own mobile number (E.164), added to her messages.
+   *  `email`: optional, kept on this phone only (used when she moves to an account). */
+  v: 1; name: string; phone: string; email: string; ready: boolean; contacts: DeviceContact[]; sos: DeviceSos[];
   settings: DeviceSettings; journey: DeviceJourney | null;
 }
 export const DEFAULT_SETTINGS: DeviceSettings = {
@@ -26,7 +28,7 @@ export const DEFAULT_SETTINGS: DeviceSettings = {
 
 export const DEVICE_KEY = "raksha.device";
 export const MAX_DEVICE_CONTACTS = 5;
-const EMPTY: DeviceData = { v: 1, name: "", adult: false, contacts: [], sos: [], settings: DEFAULT_SETTINGS, journey: null };
+const EMPTY: DeviceData = { v: 1, name: "", phone: "", email: "", ready: false, contacts: [], sos: [], settings: DEFAULT_SETTINGS, journey: null };
 
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 const store = (): Store | null => (typeof localStorage === "undefined" ? null : localStorage);
@@ -34,18 +36,32 @@ const store = (): Store | null => (typeof localStorage === "undefined" ? null : 
 export function loadDevice(s: Store | null = store()): DeviceData {
   try {
     const d = JSON.parse(s?.getItem(DEVICE_KEY) ?? "null");
-    if (d && d.v === 1 && Array.isArray(d.contacts) && Array.isArray(d.sos)) return { ...EMPTY, ...d, settings: { ...DEFAULT_SETTINGS, ...d.settings } };
+    if (d && d.v === 1 && Array.isArray(d.contacts) && Array.isArray(d.sos)) {
+      // Copies saved before D38 marked setup with `adult: true` and had no phone number.
+      const { adult, ...rest } = d as DeviceData & { adult?: boolean };
+      return { ...EMPTY, ...rest, ready: rest.ready ?? !!adult, settings: { ...DEFAULT_SETTINGS, ...rest.settings } };
+    }
   } catch { /* corrupted copy: start again */ }
   return { ...EMPTY, contacts: [], sos: [] };
 }
 export function saveDevice(d: DeviceData, s: Store | null = store()) { s?.setItem(DEVICE_KEY, JSON.stringify(d)); }
 export function eraseDevice(s: Store | null = store()) { s?.removeItem(DEVICE_KEY); }
 
-export function setupDevice(d: DeviceData, name: string, adult: boolean): DeviceData | "name" | "adult" {
+export type ProfileError = "name" | "phone" | "email";
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export function setupDevice(d: DeviceData, name: string, phone: string, email = ""): DeviceData | ProfileError {
   const n = name.trim().slice(0, 60);
   if (!n) return "name";
-  if (!adult) return "adult";
-  return { ...d, name: n, adult: true };
+  const p = normalisePhone(phone);
+  if (!p) return "phone";
+  const e = email.trim().toLowerCase().slice(0, 120);
+  if (e && !EMAIL.test(e)) return "email";
+  return { ...d, name: n, phone: p, email: e, ready: true };
+}
+/** Profile edits in Settings: the same rules as setup. */
+export function updateProfile(d: DeviceData, name: string, phone: string, email = ""): DeviceData | ProfileError {
+  const r = setupDevice(d, name, phone, email);
+  return typeof r === "string" ? r : { ...r, ready: d.ready };
 }
 
 export type AddError = "name" | "phone" | "duplicate" | "full";

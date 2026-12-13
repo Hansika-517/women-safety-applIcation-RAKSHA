@@ -2,7 +2,7 @@
 
 Status: **Built** (2026-12-08). Section 2 shows the status actually shipped; PROGRESS.md has test evidence.
 RAKSHA is an installable, mobile-first **Progressive Web App**. Our synopsis describes an Android app. This build is a PWA, and /about and /how-it-works say so. A native Android companion is a later, optional project (reasons in ARCHITECTURE §13).
-RAKSHA supplements emergency services and never replaces them. The pilot is for adults (18+, self-declared at onboarding).
+RAKSHA supplements emergency services and never replaces them. There is no age gate (D38). On the full version with accounts, people under 18 need a parent's or guardian's consent before signing up.
 
 ## 1. Brief conflicts and how we resolve them (please confirm)
 | # | Conflict | Proposed resolution |
@@ -66,7 +66,7 @@ Every page has the states **loading, empty, error, offline and permission-denied
 | `/about` | Project, PWA vs Android, what we refuse to build and why | — | static | all | — |
 | `/emergency` | Static numbers, works offline | Tap a number | emergency_numbers (cached) | all | offline → cached list with verified date |
 | `/sign-in` | Email OTP / Google | Sign in | auth | visitor | SMTP limited → explain |
-| `/onboarding` | Language, 18+ and consent (required), profile, PIN, contacts, permissions with reasons, drill | Continue / Skip | profile, prefs | user | each step skippable except consent |
+| `/onboarding` | Language and consent (required), profile, PIN, contacts, permissions with reasons, drill | Continue / Skip | profile, prefs | user | each step skippable except consent |
 | `/home` | SOS, start journey, readiness line, nearby help | SOS | prefs, readiness, nearest 3 | user | signed out → Call 112 + sign-in |
 | `/sos/[id]` | Active alert | Call 112 / I'm safe | incident, deliveries (Realtime) | owner | NOT SENT YET, no location, location stale, duress (neutral), discreet |
 | `/journey`, `/journey/[id]` | Plan and run a journey | Start / Check in / Extend | journeys | owner | overdue prompt, alerted |

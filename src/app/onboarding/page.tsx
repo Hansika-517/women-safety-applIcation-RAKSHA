@@ -1,5 +1,5 @@
 "use client";
-// Onboarding: language, consent and 18+ (required), profile, PIN, contacts, permissions with reasons, drill.
+// Onboarding: language, consent (required), profile, PIN, contacts, permissions with reasons, drill.
 // Every step except consent can be skipped. The path line shows progress.
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -26,7 +26,6 @@ export default function Onboarding() {
   const { session, profile, ready, refresh } = useAuth();
   const { lang } = useLang();
   const [step, setStep] = useState<Step>("language");
-  const [age, setAge] = useState(false);
   const [consent, setConsent] = useState(false);
   const [locConsent, setLocConsent] = useState(false);
   const [name, setName] = useState("");
@@ -47,7 +46,7 @@ export default function Onboarding() {
     const rows = [{ user_id: uid, purpose: "core_service", version: "2026-12-v1" }];
     if (locConsent) rows.push({ user_id: uid, purpose: "location_during_sessions", version: "2026-12-v1" });
     const c = await sb.from("consents").insert(rows);
-    const p = await sb.from("profiles").update({ age_confirmed_18: true, language: lang }).eq("user_id", uid);
+    const p = await sb.from("profiles").update({ language: lang }).eq("user_id", uid);
     if (c.error || p.error) { setErr(t("saveFailed")); return; }
     go("profile");
   };
@@ -82,10 +81,9 @@ export default function Onboarding() {
             <h1 className="font-display text-2xl font-semibold">{t("consentTitle")}</h1>
             <Banner tone="info">{t("consentSummary")}</Banner>
             <ul className="list-disc space-y-1 pl-5 text-[0.95rem]">{["c1", "c2", "c3", "c4", "c5"].map((k) => <li key={k}>{t(`consent.${k}`)}</li>)}</ul>
-            <Checkbox label={t("age")} checked={age} onChange={(e) => setAge(e.target.checked)} />
             <Checkbox label={t("consentCore")} hint={<Link className="underline" href="/privacy" target="_blank">{t("readPrivacy")}</Link>} checked={consent} onChange={(e) => setConsent(e.target.checked)} />
             <Checkbox label={t("consentLocation")} hint={t("consentLocationHint")} checked={locConsent} onChange={(e) => setLocConsent(e.target.checked)} />
-            <Button onClick={saveConsent} disabled={!age || !consent}>{t("agree")}</Button>
+            <Button onClick={saveConsent} disabled={!consent}>{t("agree")}</Button>
             <p className="text-sm text-muted">{t("consentRequired")}</p>
           </section>
         )}

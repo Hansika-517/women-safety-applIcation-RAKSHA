@@ -13,7 +13,7 @@ import { VoiceRecorder } from "@/components/device/VoiceRecorder";
 import { withBase } from "@/lib/base-path";
 import { getThemeChoice, onThemeChange, setThemeChoice, type ThemeChoice } from "@/lib/theme";
 import { canPromptInstall, isInstalled, onInstallChange, promptInstall } from "@/lib/install";
-import { eraseDevice, updateSettings, type Countdown, type DeviceSettings } from "@/lib/device";
+import { eraseDevice, updateProfile, updateSettings, type Countdown, type DeviceSettings, type ProfileError } from "@/lib/device";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -47,6 +47,7 @@ function Toggle({ label, hint, on, onChange }: { label: string; hint: string; on
 
 export default function SettingsPage() {
   const t = useTranslations("device.settings");
+  const td = useTranslations("device");
   const { data, update, speak } = useDevice();
   const { lang, setLang } = useLang();
   const s = data.settings;
@@ -54,6 +55,10 @@ export default function SettingsPage() {
   const [word, setWord] = useState(s.safeWord);
   const [wordSaved, setWordSaved] = useState(false);
   const [name, setName] = useState(data.name);
+  const [phone, setPhone] = useState(data.phone);
+  const [email, setEmail] = useState(data.email);
+  const [profileErr, setProfileErr] = useState<ProfileError | null>(null);
+  const [profileSaved, setProfileSaved] = useState(false);
   const [shakeMsg, setShakeMsg] = useState<string | null>(null);
   const [lockMsg, setLockMsg] = useState<string | null>(null);
   const [installable, setInstallable] = useState(false);
@@ -134,10 +139,18 @@ export default function SettingsPage() {
       </Section>
 
       <Section id="s-prof" title={t("profile")}>
-        <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); if (name.trim()) update((d) => ({ ...d, name: name.trim().slice(0, 60) })); speak(t("saved")); }}>
-          <div className="flex-1"><TextField label={t("yourName")} value={name} maxLength={60} onChange={(e) => setName(e.target.value)} /></div>
-          <Button type="submit" variant="secondary" className="min-h-[3.25rem]">{t("save")}</Button>
+        <form noValidate className="grid gap-3 sm:grid-cols-2" onSubmit={(e) => {
+          e.preventDefault();
+          const r = updateProfile(data, name, phone, email);
+          if (typeof r === "string") { setProfileErr(r); return; }
+          setProfileErr(null); update(() => r); speak(t("saved")); setProfileSaved(true);
+        }}>
+          <TextField label={t("yourName")} autoComplete="name" value={name} maxLength={60} error={profileErr === "name" ? td("errName") : null} onChange={(e) => { setName(e.target.value); setProfileSaved(false); }} />
+          <TextField label={td("yourPhone")} type="tel" inputMode="tel" autoComplete="tel" value={phone} maxLength={20} error={profileErr === "phone" ? td("errPhone") : null} onChange={(e) => { setPhone(e.target.value); setProfileSaved(false); }} />
+          <div className="sm:col-span-2"><TextField label={td("yourEmail")} type="email" inputMode="email" autoComplete="email" value={email} maxLength={120} error={profileErr === "email" ? td("errEmail") : null} onChange={(e) => { setEmail(e.target.value); setProfileSaved(false); }} /></div>
+          <Button type="submit" variant="secondary" className="sm:col-span-2 sm:justify-self-start">{t("save")}</Button>
         </form>
+        {profileSaved && <p role="status" className="mt-2 text-sm text-teal">{t("saved")}</p>}
         <div className="mt-3"><VoiceRecorder /></div>
         <div className="mt-3"><TextField label={t("caller")} hint={t("callerHint")} defaultValue={s.callerName} maxLength={30} onBlur={(e) => set({ callerName: e.target.value })} /></div>
       </Section>

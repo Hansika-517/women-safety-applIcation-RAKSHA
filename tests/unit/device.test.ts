@@ -11,11 +11,21 @@ function mem() {
 const ok = (r: DeviceData | string): DeviceData => { if (typeof r === "string") throw new Error(r); return r; };
 
 describe("device-only mode (D31)", () => {
-  it("needs a name and the 18+ confirmation", () => {
+  it("needs a name and her mobile number, with no age gate (D38)", () => {
     const d = loadDevice(mem());
-    expect(setupDevice(d, "  ", true)).toBe("name");
-    expect(setupDevice(d, "Asha", false)).toBe("adult");
-    expect(ok(setupDevice(d, " Asha ", true))).toMatchObject({ name: "Asha", adult: true });
+    expect(setupDevice(d, "  ", "9876543210")).toBe("name");
+    expect(setupDevice(d, "Asha", "12345")).toBe("phone");
+    expect(ok(setupDevice(d, " Asha ", "98765 43210"))).toMatchObject({ name: "Asha", phone: "+919876543210", ready: true });
+    expect(setupDevice(d, "Asha", "9876543210", "asha@")).toBe("email");
+    expect(ok(setupDevice(d, "Asha", "9876543210", " Asha@Example.com "))).toMatchObject({ email: "asha@example.com" });
+    expect(ok(setupDevice(d, "Asha", "9876543210", ""))).toMatchObject({ email: "" });
+  });
+
+  it("keeps copies saved before D38 set up", () => {
+    const s = mem();
+    s.setItem(DEVICE_KEY, JSON.stringify({ v: 1, name: "Asha", adult: true, contacts: [], sos: [] }));
+    const d = loadDevice(s);
+    expect(d.ready).toBe(true); expect(d.phone).toBe(""); expect("adult" in d).toBe(false);
   });
 
   it("normalises Indian numbers, rejects bad and duplicate ones, and caps the list", () => {
@@ -44,10 +54,10 @@ describe("device-only mode (D31)", () => {
     const s = mem();
     s.setItem(DEVICE_KEY, "{not json");
     expect(loadDevice(s).contacts).toEqual([]);
-    saveDevice(ok(setupDevice(loadDevice(s), "Asha", true)), s);
+    saveDevice(ok(setupDevice(loadDevice(s), "Asha", "9876543210")), s);
     expect(loadDevice(s).name).toBe("Asha");
     eraseDevice(s);
-    expect(loadDevice(s).adult).toBe(false);
+    expect(loadDevice(s).ready).toBe(false);
   });
 
   it("danger starts at once, other levels wait, shake always waits at least 5 s", () => {

@@ -10,7 +10,7 @@ import { Lockup, LogoSymbol } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/basic";
 import { Checkbox, TextField } from "@/components/ui/forms";
 import { ConfirmDialog } from "@/components/ui/dialogs";
-import { useLang } from "@/components/providers/I18n";
+import { LANGS, useLang } from "@/components/providers/I18n";
 import { useNow } from "@/lib/hooks";
 import { osmLink, type Fix } from "@/lib/geo";
 import { getFix, keepAwake, watch, type GeoError } from "@/lib/location";
@@ -18,12 +18,12 @@ import { smsHref, telHref } from "@/lib/contacts";
 import { matchIntent, SPEECH_LANG } from "@/lib/voice";
 import {
   activeSos, addDeviceContact, countdownFor, findContactInSpeech, endJourney, endSos, extendJourney, hasSafeWord, loadDevice, saveDevice, setupDevice, startSos,
-  type DeviceContact, type DeviceData, type Level,
+  type DeviceContact, type DeviceData, type Level, type ProfileError,
 } from "@/lib/device";
 import "@/lib/install";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { FakeCall } from "./FakeCall";
-import { Icon } from "./Icon";
+import { Icon, type IconName } from "./Icon";
 import { HelpMenu } from "./HelpMenu";
 
 type Source = "button" | "voice" | "shake" | "journey" | "safeword";
@@ -47,9 +47,9 @@ export function useDevice(): Ctx {
   return c;
 }
 
-export function sosBody(t: (k: string, v?: Record<string, string>) => string, level: Level, name: string, at: Date, fix: Fix | null) {
+export function sosBody(t: (k: string, v?: Record<string, string>) => string, level: Level, name: string, at: Date, fix: Fix | null, phone = "") {
   const time = at.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-  return `${t(`msg.${level}`, { name, time })} ${fix ? osmLink(fix.lat, fix.lng) : t("msg.noLocation")}`;
+  return `${t(`msg.${level}`, { name, time })} ${fix ? osmLink(fix.lat, fix.lng) : t("msg.noLocation")}${phone ? ` ${t("msg.myNumber", { phone })}` : ""}`;
 }
 
 export function DeviceApp({ children }: { children: ReactNode }) {
@@ -69,7 +69,7 @@ export function DeviceApp({ children }: { children: ReactNode }) {
   }, [data]);
 
   if (!data) return <div className="min-h-dvh" />;
-  if (!data.adult) return <Setup data={data} onDone={(d) => { saveDevice(d); setData(d); }} />;
+  if (!data.ready) return <Setup data={data} onDone={(d) => { saveDevice(d); setData(d); }} />;
   return <Runtime data={data} update={update}>{children}</Runtime>;
 }
 
@@ -116,7 +116,7 @@ function Runtime({ data, update, children }: { data: DeviceData; update: Ctx["up
   const shareLocation = useCallback(async (): Promise<"shared" | "sms" | "failed"> => {
     let fix: Fix | null = null;
     try { fix = await getFix(10000); } catch { /* share without it */ }
-    const text = `${t("shareText", { name: data.name, time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) })} ${fix ? osmLink(fix.lat, fix.lng) : t("msg.noLocation")}`;
+    const text = `${t("shareText", { name: data.name, time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) })} ${fix ? osmLink(fix.lat, fix.lng) : t("msg.noLocation")}${data.phone ? ` ${t("msg.myNumber", { phone: data.phone })}` : ""}`;
     if (navigator.share) {
       try { await navigator.share({ text }); return "shared"; } catch { /* cancelled: fall through to SMS */ }
     }
@@ -224,30 +224,58 @@ function Shell({ children }: { children: ReactNode }) {
 function Setup({ data, onDone }: { data: DeviceData; onDone: (d: DeviceData) => void }) {
   const t = useTranslations("device");
   const [name, setName] = useState(data.name);
-  const [adult, setAdult] = useState(false);
-  const [err, setErr] = useState<"name" | "adult" | null>(null);
+  const [phone, setPhone] = useState(data.phone);
+  const [email, setEmail] = useState(data.email);
+  const [err, setErr] = useState<ProfileError | null>(null);
+  const { lang, setLang } = useLang();
+  const points: { icon: IconName; key: string }[] = [
+    { icon: "shield", key: "sos" }, { icon: "users", key: "circle" }, { icon: "phoneIn", key: "tools" },
+  ];
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col p-5">
-      <div className="flex justify-end"><ThemeToggle /></div>
-      <div className="flex flex-1 flex-col justify-center gap-7 py-6">
-        <div className="flex flex-col items-center text-center">
-          <LogoSymbol size={72} />
-          <h1 className="mt-4 font-display text-3xl font-bold">{t("title")}</h1>
-          <p className="mt-2 max-w-xs text-muted">{t("lead")}</p>
+    <main className="flex min-h-dvh flex-col">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between p-5">
+        <span className="hidden lg:block"><Lockup size={36} /></span>
+        <ThemeToggle className="ml-auto" />
+      </div>
+      <div className="mx-auto grid w-full max-w-5xl flex-1 items-center gap-8 px-5 pb-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-10">
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+          <span className="lg:hidden"><LogoSymbol size={72} /></span>
+          <h1 className="mt-4 font-display text-3xl font-bold sm:text-4xl lg:mt-0 lg:text-5xl lg:leading-tight">{t("title")}</h1>
+          <p className="mt-2 max-w-sm text-muted lg:max-w-md lg:text-lg">{t("lead")}</p>
+          <ul className="mt-8 hidden flex-col gap-4 lg:flex">
+            {points.map((p) => (
+              <li key={p.key} className="flex items-center gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-soft text-teal"><Icon name={p.icon} className="h-5 w-5" /></span>
+                <span className="font-semibold">{t(`point.${p.key}`)}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <form className="flex flex-col gap-4 rounded-3xl border border-line bg-surface p-5 shadow-sm" onSubmit={(e) => {
+        <form noValidate className="mx-auto flex w-full max-w-md flex-col gap-4 rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-7" onSubmit={(e) => {
           e.preventDefault();
-          const r = setupDevice(data, name, adult);
+          const r = setupDevice(data, name, phone, email);
           if (typeof r === "string") setErr(r); else onDone(r);
         }}>
-          <TextField label={t("name")} autoComplete="given-name" value={name} maxLength={60}
-            error={err === "name" ? t("errName") : null} onChange={(e) => setName(e.target.value)} />
-          <Checkbox label={t("adult")} checked={adult} onChange={(e) => { setAdult(e.target.checked); if (err === "adult") setErr(null); }} />
-          {err === "adult" && <p role="alert" className="-mt-2 text-sm text-alert-text">{t("errAdult")}</p>}
-          <Button type="submit">{t("start")}</Button>
+          <fieldset>
+            <legend className="mb-2 font-semibold">{t("setupLang")}</legend>
+            <div className="grid grid-cols-3 gap-2">
+              {LANGS.map((l) => (
+                <label key={l.id} className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 px-2 text-center font-semibold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink ${lang === l.id ? "border-ink bg-ink text-on-ink" : "border-line hover:bg-surface-2"}`}>
+                  <input type="radio" name="setup-lang" value={l.id} checked={lang === l.id} onChange={() => setLang(l.id)} className="sr-only" />{l.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <TextField label={t("name")} autoComplete="name" value={name} maxLength={60}
+            error={err === "name" ? t("errName") : null} onChange={(e) => { setName(e.target.value); if (err === "name") setErr(null); }} />
+          <TextField label={t("yourPhone")} hint={t("yourPhoneHint")} type="tel" inputMode="tel" autoComplete="tel" value={phone} maxLength={20}
+            error={err === "phone" ? t("errPhone") : null} onChange={(e) => { setPhone(e.target.value); if (err === "phone") setErr(null); }} />
+          <TextField label={t("yourEmail")} type="email" inputMode="email" autoComplete="email" value={email} maxLength={120}
+            error={err === "email" ? t("errEmail") : null} onChange={(e) => { setEmail(e.target.value); if (err === "email") setErr(null); }} />
+          <Button type="submit" className="mt-1">{t("start")}</Button>
         </form>
       </div>
-      <a href="tel:112" className="mx-auto flex min-h-12 items-center gap-2 px-4 font-semibold text-alert-text"><Icon name="phone" className="h-5 w-5" />{t("call112")}</a>
+      <a href="tel:112" className="mx-auto mb-[max(1rem,env(safe-area-inset-bottom))] flex min-h-12 items-center gap-2 px-4 font-semibold text-alert-text"><Icon name="phone" className="h-5 w-5" />{t("call112")}</a>
     </main>
   );
 }
@@ -297,7 +325,7 @@ function ActiveSos() {
     return () => release?.();
   }, []);
 
-  const body = sosBody(t as never, level, data.name, new Date(sos.startedAt), fix);
+  const body = sosBody(t as never, level, data.name, new Date(sos.startedAt), fix, data.phone);
   const numbers = data.contacts.map((c) => c.phone);
   const elapsed = Math.max(0, Math.floor((now - new Date(sos.startedAt).getTime()) / 1000));
   const end = () => { setConfirm(false); update((d) => endSos(d, new Date())); speak(t("say.ended")); };
