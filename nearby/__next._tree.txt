@@ -1,0 +1,6 @@
+:HL["/women-safety-applIcation-RAKSHA/_next/static/chunks/1bwjn_lg_anfx.css","style"]
+:HC["/",""]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"nearby","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"(app)","h":96,"c":"$Q2"}]]
+0:{"b":"IO3Me89G3ESgGMefElfjZ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
